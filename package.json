@@ -1,11 +1,13 @@
 {
   "name": "bytecode-atelier",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --check core.js && node --check app.js"
+    "check": "node scripts/check.mjs",
+    "evidence": "node scripts/evidence.mjs",
+    "format:check": "npx --yes prettier@3.6.2 --check language.js machine.js wasm.js app.js execution-worker.js examples.js index.html style.css tests/typed.test.js scripts/*.mjs"
   },
   "engines": {
     "node": ">=22"

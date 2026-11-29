@@ -3,146 +3,201 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
     <title>Bytecode Atelier</title>
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
-    <a class="skip" href="#workspace">Skip to debugger</a>
-    <header>
-      <h1>Bytecode Atelier</h1>
-      <nav>
-        <button id="artifacts-open">Compiler output</button
-        ><button id="guide-open">Files & language</button>
+    <a class="skip" href="#source">Skip to source editor</a>
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="Bytecode Atelier home"
+        ><span class="brand-glyph" aria-hidden="true">b<span>.</span></span
+        ><span>bytecode<br /><strong>atelier</strong></span></a
+      >
+      <div class="document-title">
+        <span id="file-name">even-sum.atelier</span><span class="language-tag">i32 / bool</span>
+      </div>
+      <nav aria-label="Files and reference">
+        <button id="examples-open">Examples</button><button id="language-open">Language</button
+        ><button id="save-source">Save source</button
+        ><label class="file-button"
+          >Open<input id="import-source" type="file" accept=".atelier,.txt,text/plain"
+        /></label>
       </nav>
     </header>
-    <div class="debug-toolbar">
-      <label class="example-label"
-        >Example<select id="examples">
-          <option value="arithmetic">Arithmetic</option>
-          <option value="state">Assignments</option>
-          <option value="failure">Division by zero</option>
-        </select></label
-      ><label class="check"
-        ><input id="optimize" type="checkbox" checked /> Fold constant expressions</label
-      >
-      <div class="execution">
-        <button id="compile" class="primary">Compile</button><button id="run" disabled>Run</button
-        ><button id="step" disabled>Step →</button><button id="back" disabled>← Back</button
-        ><button id="reset" disabled>Reset</button>
+    <div class="toolbar" aria-label="Compiler and debugger">
+      <div class="tool-group">
+        <button id="compile" class="primary">Compile</button
+        ><button id="run">Run both backends</button><button id="cancel" disabled>Stop</button>
+      </div>
+      <div class="tool-group stepping">
+        <button id="step">Step</button><button id="back">Back</button
+        ><button id="reset">Reset</button>
+      </div>
+      <div class="compile-options">
+        <label><input id="optimize" type="checkbox" checked /> Fold literals</label
+        ><label
+          >Fuel
+          <select id="fuel">
+            <option value="1000">1,000</option>
+            <option value="10000" selected>10,000</option>
+            <option value="50">50</option>
+          </select></label
+        >
       </div>
     </div>
-    <main id="workspace" tabindex="-1">
-      <section class="source pane">
-        <div class="pane-heading">
-          <h2>Source</h2>
-          <span>.atelier</span>
-        </div>
-        <div class="editor">
-          <pre id="line-numbers" aria-hidden="true"></pre>
-          <label for="source" class="sr-only">Program source</label
-          ><textarea
+    <div id="status" class="status-line" role="status" aria-live="polite">Ready</div>
+    <main class="workbench">
+      <section class="source-pane pane" aria-labelledby="source-heading">
+        <header class="pane-header">
+          <h1 id="source-heading">Source</h1>
+          <span id="source-state">Editable / local</span>
+        </header>
+        <div class="editor-wrap">
+          <div id="line-numbers" class="line-numbers" aria-hidden="true"></div>
+          <textarea
             id="source"
-            maxlength="32000"
+            aria-label="Typed source code"
             spellcheck="false"
-            autocomplete="off"
             autocapitalize="off"
-            aria-describedby="syntax-help"
+            autocomplete="off"
+            wrap="off"
           ></textarea>
         </div>
-        <p id="syntax-help">Ctrl / ⌘ + Enter · compile and run</p>
+        <div class="editor-footer">
+          <span id="cursor-position">Ln 1, Col 1</span
+          ><span>Ctrl / ⌘ Enter: compile &amp; run</span>
+        </div>
+        <div id="diagnostic" class="diagnostic" hidden role="alert"></div>
       </section>
-      <section class="machine pane">
-        <div class="pane-heading">
-          <h2>Bytecode</h2>
-          <span id="phase">AWAITING SOURCE</span>
+      <section class="ir-pane pane" aria-labelledby="ir-heading">
+        <header class="pane-header">
+          <h2 id="ir-heading">Intermediate code</h2>
+          <span id="ir-count">0 instructions</span>
+        </header>
+        <nav class="artifact-tabs" aria-label="Compiled artifact">
+          <button data-artifact="ir" aria-pressed="true">IR</button
+          ><button data-artifact="graph" aria-pressed="false">Control flow</button
+          ><button data-artifact="wasm" aria-pressed="false">Wasm bytes</button>
+        </nav>
+        <div id="ir-artifact" class="artifact-view">
+          <div id="ir-list"></div>
+          <button id="more-ir" class="more" hidden>Show next 120 instructions</button>
         </div>
-        <div class="code-scroll" tabindex="0" role="region" aria-label="Bytecode instructions">
-          <table>
-            <thead>
-              <tr>
-                <th>PC</th>
-                <th>Instruction</th>
-                <th>Source</th>
-              </tr>
-            </thead>
-            <tbody id="code-list">
-              <tr>
-                <td colspan="3" class="empty">
-                  Your source becomes a sequence<br />of small, visible operations.
-                </td>
-              </tr>
-            </tbody>
-          </table>
+        <div id="graph-artifact" class="artifact-view" hidden><div id="graph"></div></div>
+        <div id="wasm-artifact" class="artifact-view" hidden>
+          <div class="binary-summary">
+            <span id="binary-size">No module</span
+            ><button id="download-wasm" disabled>Save .wasm</button>
+          </div>
+          <p class="artifact-note">
+            Actual module bytes. Select an IR instruction to inspect its emitted range.
+          </p>
+          <pre id="hex-view"></pre>
+          <button id="download-map" disabled>Save source map</button>
         </div>
-        <div id="pages" class="pagination" hidden>
-          <button id="previous">Previous</button><span id="page-range"></span
-          ><button id="next">Next</button>
-        </div>
+        <footer class="artifact-footer">
+          <span id="fold-count">No compilation</span><button id="folds-open">Inspect folds</button>
+        </footer>
       </section>
-      <aside class="state pane">
-        <section>
-          <h2>Stack <small>bottom → top</small></h2>
-          <div id="stack" class="stack"></div>
+      <section class="machine-pane pane" aria-labelledby="machine-heading">
+        <header class="pane-header">
+          <h2 id="machine-heading">Machine</h2>
+          <span id="machine-state">Idle</span>
+        </header>
+        <div class="machine-clock">
+          <span>Instruction</span><strong id="pc">—</strong><span id="steps">0 / 10,000 steps</span>
+        </div>
+        <section class="machine-section">
+          <h3>Variables <span id="variable-count">0</span></h3>
+          <div id="variables" class="variables"></div>
         </section>
-        <section>
-          <h2>Variables</h2>
-          <dl id="variables"></dl>
+        <section class="machine-section">
+          <h3>Registers <span id="register-count">0</span></h3>
+          <div id="registers" class="registers"></div>
+          <p class="small">Values changed by the last instruction.</p>
         </section>
-        <section class="output-pane">
-          <h2>Output</h2>
-          <pre id="output" aria-label="Program output"></pre>
+        <section class="machine-section output-section">
+          <h3>Output <span id="output-count">0</span></h3>
+          <ol id="output"></ol>
+          <p id="output-empty" class="small">No values printed.</p>
         </section>
-      </aside>
+      </section>
     </main>
-    <footer>
-      <p id="notice" role="status" aria-live="polite"></p>
-      <p id="metrics"></p>
+    <section class="backend-proof" aria-labelledby="proof-heading">
+      <div class="proof-label">
+        <span id="proof-dot" class="proof-dot"></span>
+        <h2 id="proof-heading">Last full execution</h2>
+      </div>
+      <p id="proof-text">Run both backends to compare actual execution.</p>
+      <button id="download-report" disabled>Save execution report</button>
+    </section>
+    <footer class="page-footer">
+      <span>Typed IR interpreter + native WebAssembly / runs locally</span
+      ><a href="/legacy">Original arithmetic VM</a
+      ><a href="https://github.com/Michaelhoang8/bytecode-atelier">Source code</a>
     </footer>
-    <dialog id="artifacts-panel" aria-label="Compiler output">
-      <button id="artifacts-close" class="close" aria-label="Close compiler output">×</button>
-      <section class="artifacts">
-        <div class="section-head">
-          <h2>Compiler output</h2>
-          <button id="export" disabled>Export report</button>
-        </div>
-
-        <div class="artifact-grid">
-          <details>
-            <summary>Token stream <span id="token-count">—</span></summary>
-            <pre id="tokens">Compile a program first.</pre>
-          </details>
-          <details>
-            <summary>Syntax tree</summary>
-            <pre id="ast">Compile a program first.</pre>
-          </details>
-          <details>
-            <summary>Optimization journal <span id="fold-count">—</span></summary>
-            <pre id="folds">Compile a program first.</pre>
-          </details>
-        </div>
-      </section>
+    <dialog id="examples-dialog">
+      <header>
+        <h2>Examples</h2>
+        <button data-close="examples-dialog" aria-label="Close examples">Close</button>
+      </header>
+      <div id="example-list"></div>
     </dialog>
-    <dialog id="guide-panel" aria-label="Files and language">
-      <button id="guide-close" class="close" aria-label="Close files and language">×</button>
-      <details class="secondary" open>
-        <summary>Files & language guide</summary>
-        <div class="file-tools">
-          <label class="file"
-            >Open program<input id="file" type="file" accept=".atelier,.txt,text/plain" /></label
-          ><button id="save-source">Save source</button>
-        </div>
-        <p>
-          Declare a variable with <code>let count = 3;</code>, change it with
-          <code>count = count + 1;</code>, and display it with <code>print count;</code>. Names are
-          case-sensitive.
-        </p>
-        <p>
-          Decimal arithmetic uses JavaScript numbers, bounded to ±1e12. Division returns a decimal;
-          % is remainder. No loops, functions, strings, or network access. Source limit: 32,000
-          characters; 4,000 tokens; 256 statements.
-        </p>
-      </details>
+    <dialog id="language-dialog" class="reference-dialog">
+      <header>
+        <h2>Language &amp; execution</h2>
+        <button data-close="language-dialog" aria-label="Close language reference">Close</button>
+      </header>
+      <dl>
+        <dt>Types</dt>
+        <dd><code>let count: i32 = 4;</code><br /><code>let ready: bool = true;</code></dd>
+        <dt>Control flow</dt>
+        <dd>
+          <code>if (ready) { ... } else { ... }</code><br /><code
+            >while (count &gt; 0) { ... }</code
+          >
+        </dd>
+        <dt>Operators</dt>
+        <dd>
+          Signed integer + − * / %; comparisons; same-type equality; boolean ! &amp;&amp; || with
+          short-circuit evaluation.
+        </dd>
+        <dt>Integer rules</dt>
+        <dd>
+          Add, subtract and multiply wrap to signed 32-bit values. Division truncates toward zero.
+          Zero divisors and MIN_INT / −1 trap. No implicit bool/integer conversion.
+        </dd>
+        <dt>Scopes</dt>
+        <dd>
+          Declarations are local to their block. Inner declarations can shadow outer names. An
+          initializer must type-check before its new binding exists.
+        </dd>
+        <dt>Fuel</dt>
+        <dd>
+          One unit per executed IR instruction, before effects. Both backends stop at the same
+          boundary. Optimization changes instruction counts, so budgets apply to the selected
+          compiled version.
+        </dd>
+        <dt>Limits</dt>
+        <dd>
+          32,000 source characters, 4,000 tokens, 512 statements, 64 nested blocks/expressions,
+          8,192 IR instructions, 10,000 steps; Back retains 256 states.
+        </dd>
+      </dl>
+      <p>
+        No functions, strings, external inputs, file access or imported user bytecode. The Wasm
+        backend emits real integer instructions using an explicit dispatch loop; it is a correctness
+        demonstrator, not an optimizing native compiler.
+      </p>
+    </dialog>
+    <dialog id="folds-dialog" class="reference-dialog">
+      <header>
+        <h2>Literal folds</h2>
+        <button data-close="folds-dialog" aria-label="Close literal folds">Close</button>
+      </header>
+      <div id="fold-list"></div>
     </dialog>
   </body>
 </html>

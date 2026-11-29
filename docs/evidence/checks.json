@@ -1,0 +1,74 @@
+{
+  "executed_at_utc": "2026-11-29T18:57:56.110676+00:00",
+  "platform": "Windows",
+  "python": "3.13.17",
+  "commands": [
+    {
+      "command": [
+        "node",
+        "--test"
+      ],
+      "exit_code": 0,
+      "log": "docs/evidence/node-tests.log",
+      "sha256": "ad7b1787e9f716858a6d05b27bfc35fe72a76a2539b821008c6e871670697f2e"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/check.mjs"
+      ],
+      "exit_code": 0,
+      "log": "docs/evidence/syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "docs/evidence/http-tests.log",
+      "sha256": "5ae68a69e0173816bb035bdaaf316246d9ffeaf228a789a18e1f54814d238cf5"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/evidence.mjs"
+      ],
+      "exit_code": 0,
+      "log": "docs/evidence/executed-modules.log",
+      "sha256": "d868d4fca994af3e80eb507f81fd171a1cb9c041c98061e5d41c4634414b364d"
+    }
+  ],
+  "source_sha256": {
+    ".github/workflows/test.yml": "0a76d7157a68755525d1cf9c908d631a5254364be24978113e64f0ccf4acbcd4",
+    "app.js": "ffefcca1e72c84e134ddbf52f95129812d02aa98df7ee745a3f6c239038cb25c",
+    "assets/fonts/sources.json": "63643c6e030efa0642377cd250681b2144f54b6f74df2fecda3f077efdba8e9e",
+    "core.js": "d4abdb8edfb22ccc8adaade1368e52a3904486e762557a8f2833a1241be0df73",
+    "examples.js": "2728f753c067997de524717236f5676e433a02b00f9189398abb1a647033429d",
+    "execution-worker.js": "a34ebe356fcd7643d8b519cb2ce4c1fd36cdd779c74ed1b0a84664d98506bec5",
+    "index.html": "ffc8ffc48765eb2460d35f98a81b79c0f3ae60d611c1edb9696f19130e065cd6",
+    "language.js": "ab208e1c4dd074d8a4abacd1416681ce09f217619c43a3c500914a621cdf0d35",
+    "legacy-app.js": "63deda58a7805bb7cf760bed02c4f71f4e4670044f74b0b0f3ab9bddd5b7f703",
+    "legacy-index.html": "11f37ed9dea060177c5134a0da48f50c3276e08d1fec5fc4d96a1d5bf9b062ae",
+    "legacy-style.css": "8c27731ae2fa751db1a16b7d7d1d4fc61e48006372cee0ae96a8a80a260a1653",
+    "machine.js": "f37019ec1fe0528d6dc70911eb707b9234040fb6df375ce911e3afb82430d933",
+    "package.json": "347ce53601ec1e4e0075431e6f9b787f428e82f653b5402b6041e5a84ce65456",
+    "run.py": "38896906817770067d60ec65975a4c4fa5ada502dd4346d08e2eaf6cbd38ed93",
+    "scripts/check.mjs": "65bcb90ec1af85e66ebe74fdde5a51900621d36131095e3ca3a2602632e25b0c",
+    "scripts/evidence.mjs": "a26ee0863008eed465ed6063e078460b7d4876585a3aff60ce1b0c7767d3259d",
+    "scripts/validate.py": "565bb78af1a2f205e2d26e7ff5071d6625b4b0158bf449f5492fd1dcd8726ae0",
+    "style.css": "6be55f72b4a974cab302ef28c42b88cd02432ad9e153aab51abb8ac71fea66cc",
+    "tests/core.test.js": "c73e009adc4e0b5700d9709e143367fb30abbda49fdf6bb48ac2a04fae78c004",
+    "tests/test_server.py": "3a13dad471c9a3f153b455f6965ae480933433f2893daac19df29cb43795b792",
+    "tests/typed.test.js": "2c151b6f280ac4f5c45ec434ccac9bab0bb4e3972467c30218df2aa29a274824",
+    "wasm.js": "fd1d002c6466ec795959939f158cfc76365e9cf2e7e348af401a84dfabef0ec9"
+  },
+  "status": "passed",
+  "browser_scope": "Separate actual browser review; these commands do not drive the UI."
+}

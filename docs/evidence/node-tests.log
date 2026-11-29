@@ -1,0 +1,31 @@
+✔ precedence, left associativity, unary signs and parentheses (2.32ms)
+✔ declarations, reassignment and prototype-like identifiers are ordinary variables (0.399ms)
+✔ lexical locations preserve comments and CRLF (0.1127ms)
+✔ semantic diagnostics reject forward references, duplicate declarations and unknown assignments (0.5193ms)
+✔ constant folding reduces instructions without propagating mutable variables (0.1803ms)
+✔ constant runtime faults remain at execution and preserve prior output (0.3181ms)
+✔ step, back and reset restore the complete debugger state (0.1981ms)
+✔ back can recover the state before a failing instruction (0.1492ms)
+✔ bounded arithmetic and syntax avoid nonfinite values and host stack overflows (0.8968ms)
+✔ empty programs halt cleanly and unsupported bytecode is rejected (0.2212ms)
+✔ optimized and unoptimized execution agree across deterministic expression cases (21.9148ms)
+✔ typed loops, branches and lexical shadowing execute as native Wasm (8.9125ms)
+✔ signed integer wrap, division, remainder and native trap parity (4.7216ms)
+✔ short-circuit boolean paths do not execute hidden arithmetic faults (3.2503ms)
+✔ static type and block checks apply even to unexecuted branches (0.5902ms)
+✔ IR fuel matches before effects, and Back restores fuel, values and output (1.0855ms)
+✔ literal folding reduces code without erasing runtime faults or mutating input AST (2.5232ms)
+✔ source spans preserve CRLF and Wasm byte ranges map to each IR operation (0.5485ms)
+✔ signed/unsigned LEB encodings and structural IR contracts reject corruption (0.4945ms)
+✔ 250 fixed-seed arithmetic programs match independent BigInt and both backends (206.4539ms)
+✔ 80 bounded control-flow programs match independent closed-form sums (52.6281ms)
+✔ empty programs execute and bounded syntax fails diagnostically (2.0673ms)
+✔ Wasm execution owns program metadata before asynchronous instantiation (0.9516ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 369.2817

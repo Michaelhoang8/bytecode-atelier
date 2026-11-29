@@ -1,0 +1,6 @@
+// Neither hidden divide is executed.
+print false && (1 / 0 == 0);
+print true || (1 / 0 == 0);
+
+let enabled: bool = true;
+print enabled && (3 < 4);

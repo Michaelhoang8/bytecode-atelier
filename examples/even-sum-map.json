@@ -1,0 +1,1006 @@
+{
+  "source": "// Sum the even integers below twelve.\nlet limit: i32 = 12;\nlet cursor: i32 = 0;\nlet total: i32 = 0;\n\nwhile (cursor < limit) {\n  if (cursor % 2 == 0) {\n    total = total + cursor;\n  }\n  cursor = cursor + 1;\n}\n\nprint total;\nprint total == 30;\n",
+  "code": [
+    {
+      "op": "CONST",
+      "token": {
+        "type": "number",
+        "text": "12",
+        "offset": 56,
+        "line": 2,
+        "column": 18,
+        "length": 2
+      },
+      "out": 0,
+      "value": 12
+    },
+    {
+      "op": "DECLARE",
+      "token": {
+        "type": "let",
+        "text": "let",
+        "offset": 39,
+        "line": 2,
+        "column": 1,
+        "length": 3
+      },
+      "slot": 0,
+      "a": 0
+    },
+    {
+      "op": "CONST",
+      "token": {
+        "type": "number",
+        "text": "0",
+        "offset": 78,
+        "line": 3,
+        "column": 19,
+        "length": 1
+      },
+      "out": 1,
+      "value": 0
+    },
+    {
+      "op": "DECLARE",
+      "token": {
+        "type": "let",
+        "text": "let",
+        "offset": 60,
+        "line": 3,
+        "column": 1,
+        "length": 3
+      },
+      "slot": 1,
+      "a": 1
+    },
+    {
+      "op": "CONST",
+      "token": {
+        "type": "number",
+        "text": "0",
+        "offset": 98,
+        "line": 4,
+        "column": 18,
+        "length": 1
+      },
+      "out": 2,
+      "value": 0
+    },
+    {
+      "op": "DECLARE",
+      "token": {
+        "type": "let",
+        "text": "let",
+        "offset": 81,
+        "line": 4,
+        "column": 1,
+        "length": 3
+      },
+      "slot": 2,
+      "a": 2
+    },
+    {
+      "op": "LOAD",
+      "token": {
+        "type": "name",
+        "text": "cursor",
+        "offset": 109,
+        "line": 6,
+        "column": 8,
+        "length": 6
+      },
+      "out": 4,
+      "slot": 1
+    },
+    {
+      "op": "LOAD",
+      "token": {
+        "type": "name",
+        "text": "limit",
+        "offset": 118,
+        "line": 6,
+        "column": 17,
+        "length": 5
+      },
+      "out": 5,
+      "slot": 0
+    },
+    {
+      "op": "LT",
+      "token": {
+        "type": "<",
+        "text": "<",
+        "offset": 116,
+        "line": 6,
+        "column": 15,
+        "length": 1
+      },
+      "out": 3,
+      "a": 4,
+      "b": 5
+    },
+    {
+      "op": "JZ",
+      "token": {
+        "type": "while",
+        "text": "while",
+        "offset": 102,
+        "line": 6,
+        "column": 1,
+        "length": 5
+      },
+      "a": 3,
+      "target": 26
+    },
+    {
+      "op": "LOAD",
+      "token": {
+        "type": "name",
+        "text": "cursor",
+        "offset": 133,
+        "line": 7,
+        "column": 7,
+        "length": 6
+      },
+      "out": 8,
+      "slot": 1
+    },
+    {
+      "op": "CONST",
+      "token": {
+        "type": "number",
+        "text": "2",
+        "offset": 142,
+        "line": 7,
+        "column": 16,
+        "length": 1
+      },
+      "out": 9,
+      "value": 2
+    },
+    {
+      "op": "REM",
+      "token": {
+        "type": "%",
+        "text": "%",
+        "offset": 140,
+        "line": 7,
+        "column": 14,
+        "length": 1
+      },
+      "out": 7,
+      "a": 8,
+      "b": 9
+    },
+    {
+      "op": "CONST",
+      "token": {
+        "type": "number",
+        "text": "0",
+        "offset": 147,
+        "line": 7,
+        "column": 21,
+        "length": 1
+      },
+      "out": 10,
+      "value": 0
+    },
+    {
+      "op": "EQ",
+      "token": {
+        "type": "==",
+        "text": "==",
+        "offset": 144,
+        "line": 7,
+        "column": 18,
+        "length": 2
+      },
+      "out": 6,
+      "a": 7,
+      "b": 10
+    },
+    {
+      "op": "JZ",
+      "token": {
+        "type": "if",
+        "text": "if",
+        "offset": 129,
+        "line": 7,
+        "column": 3,
+        "length": 2
+      },
+      "a": 6,
+      "target": 21
+    },
+    {
+      "op": "LOAD",
+      "token": {
+        "type": "name",
+        "text": "total",
+        "offset": 164,
+        "line": 8,
+        "column": 13,
+        "length": 5
+      },
+      "out": 12,
+      "slot": 2
+    },
+    {
+      "op": "LOAD",
+      "token": {
+        "type": "name",
+        "text": "cursor",
+        "offset": 172,
+        "line": 8,
+        "column": 21,
+        "length": 6
+      },
+      "out": 13,
+      "slot": 1
+    },
+    {
+      "op": "ADD",
+      "token": {
+        "type": "+",
+        "text": "+",
+        "offset": 170,
+        "line": 8,
+        "column": 19,
+        "length": 1
+      },
+      "out": 11,
+      "a": 12,
+      "b": 13
+    },
+    {
+      "op": "STORE",
+      "token": {
+        "type": "name",
+        "text": "total",
+        "offset": 156,
+        "line": 8,
+        "column": 5,
+        "length": 5
+      },
+      "slot": 2,
+      "a": 11
+    },
+    {
+      "op": "JMP",
+      "token": {
+        "type": "if",
+        "text": "if",
+        "offset": 129,
+        "line": 7,
+        "column": 3,
+        "length": 2
+      },
+      "target": 21
+    },
+    {
+      "op": "LOAD",
+      "token": {
+        "type": "name",
+        "text": "cursor",
+        "offset": 195,
+        "line": 10,
+        "column": 12,
+        "length": 6
+      },
+      "out": 15,
+      "slot": 1
+    },
+    {
+      "op": "CONST",
+      "token": {
+        "type": "number",
+        "text": "1",
+        "offset": 204,
+        "line": 10,
+        "column": 21,
+        "length": 1
+      },
+      "out": 16,
+      "value": 1
+    },
+    {
+      "op": "ADD",
+      "token": {
+        "type": "+",
+        "text": "+",
+        "offset": 202,
+        "line": 10,
+        "column": 19,
+        "length": 1
+      },
+      "out": 14,
+      "a": 15,
+      "b": 16
+    },
+    {
+      "op": "STORE",
+      "token": {
+        "type": "name",
+        "text": "cursor",
+        "offset": 186,
+        "line": 10,
+        "column": 3,
+        "length": 6
+      },
+      "slot": 1,
+      "a": 14
+    },
+    {
+      "op": "JMP",
+      "token": {
+        "type": "while",
+        "text": "while",
+        "offset": 102,
+        "line": 6,
+        "column": 1,
+        "length": 5
+      },
+      "target": 6
+    },
+    {
+      "op": "LOAD",
+      "token": {
+        "type": "name",
+        "text": "total",
+        "offset": 216,
+        "line": 13,
+        "column": 7,
+        "length": 5
+      },
+      "out": 17,
+      "slot": 2
+    },
+    {
+      "op": "PRINT",
+      "token": {
+        "type": "print",
+        "text": "print",
+        "offset": 210,
+        "line": 13,
+        "column": 1,
+        "length": 5
+      },
+      "a": 17,
+      "type": "i32"
+    },
+    {
+      "op": "LOAD",
+      "token": {
+        "type": "name",
+        "text": "total",
+        "offset": 229,
+        "line": 14,
+        "column": 7,
+        "length": 5
+      },
+      "out": 19,
+      "slot": 2
+    },
+    {
+      "op": "CONST",
+      "token": {
+        "type": "number",
+        "text": "30",
+        "offset": 238,
+        "line": 14,
+        "column": 16,
+        "length": 2
+      },
+      "out": 20,
+      "value": 30
+    },
+    {
+      "op": "EQ",
+      "token": {
+        "type": "==",
+        "text": "==",
+        "offset": 235,
+        "line": 14,
+        "column": 13,
+        "length": 2
+      },
+      "out": 18,
+      "a": 19,
+      "b": 20
+    },
+    {
+      "op": "PRINT",
+      "token": {
+        "type": "print",
+        "text": "print",
+        "offset": 223,
+        "line": 14,
+        "column": 1,
+        "length": 5
+      },
+      "a": 18,
+      "type": "bool"
+    }
+  ],
+  "locals": [
+    {
+      "name": "limit",
+      "type": "i32",
+      "slot": 0,
+      "scope": 0,
+      "token": {
+        "type": "let",
+        "text": "let",
+        "offset": 39,
+        "line": 2,
+        "column": 1,
+        "length": 3
+      }
+    },
+    {
+      "name": "cursor",
+      "type": "i32",
+      "slot": 1,
+      "scope": 0,
+      "token": {
+        "type": "let",
+        "text": "let",
+        "offset": 60,
+        "line": 3,
+        "column": 1,
+        "length": 3
+      }
+    },
+    {
+      "name": "total",
+      "type": "i32",
+      "slot": 2,
+      "scope": 0,
+      "token": {
+        "type": "let",
+        "text": "let",
+        "offset": 81,
+        "line": 4,
+        "column": 1,
+        "length": 3
+      }
+    }
+  ],
+  "registers": [
+    "i32",
+    "i32",
+    "i32",
+    "bool",
+    "i32",
+    "i32",
+    "bool",
+    "i32",
+    "i32",
+    "i32",
+    "i32",
+    "i32",
+    "i32",
+    "i32",
+    "i32",
+    "i32",
+    "i32",
+    "i32",
+    "bool",
+    "i32",
+    "i32"
+  ],
+  "sourceMap": [
+    {
+      "pc": 0,
+      "operation": "CONST",
+      "body_offset": 22,
+      "body_end": 30,
+      "source": {
+        "type": "number",
+        "text": "12",
+        "offset": 56,
+        "line": 2,
+        "column": 18,
+        "length": 2
+      },
+      "byte_offset": 175,
+      "byte_end": 183
+    },
+    {
+      "pc": 1,
+      "operation": "DECLARE",
+      "body_offset": 44,
+      "body_end": 56,
+      "source": {
+        "type": "let",
+        "text": "let",
+        "offset": 39,
+        "line": 2,
+        "column": 1,
+        "length": 3
+      },
+      "byte_offset": 197,
+      "byte_end": 209
+    },
+    {
+      "pc": 2,
+      "operation": "CONST",
+      "body_offset": 70,
+      "body_end": 78,
+      "source": {
+        "type": "number",
+        "text": "0",
+        "offset": 78,
+        "line": 3,
+        "column": 19,
+        "length": 1
+      },
+      "byte_offset": 223,
+      "byte_end": 231
+    },
+    {
+      "pc": 3,
+      "operation": "DECLARE",
+      "body_offset": 92,
+      "body_end": 104,
+      "source": {
+        "type": "let",
+        "text": "let",
+        "offset": 60,
+        "line": 3,
+        "column": 1,
+        "length": 3
+      },
+      "byte_offset": 245,
+      "byte_end": 257
+    },
+    {
+      "pc": 4,
+      "operation": "CONST",
+      "body_offset": 118,
+      "body_end": 126,
+      "source": {
+        "type": "number",
+        "text": "0",
+        "offset": 98,
+        "line": 4,
+        "column": 18,
+        "length": 1
+      },
+      "byte_offset": 271,
+      "byte_end": 279
+    },
+    {
+      "pc": 5,
+      "operation": "DECLARE",
+      "body_offset": 140,
+      "body_end": 152,
+      "source": {
+        "type": "let",
+        "text": "let",
+        "offset": 81,
+        "line": 4,
+        "column": 1,
+        "length": 3
+      },
+      "byte_offset": 293,
+      "byte_end": 305
+    },
+    {
+      "pc": 6,
+      "operation": "LOAD",
+      "body_offset": 166,
+      "body_end": 174,
+      "source": {
+        "type": "name",
+        "text": "cursor",
+        "offset": 109,
+        "line": 6,
+        "column": 8,
+        "length": 6
+      },
+      "byte_offset": 319,
+      "byte_end": 327
+    },
+    {
+      "pc": 7,
+      "operation": "LOAD",
+      "body_offset": 188,
+      "body_end": 196,
+      "source": {
+        "type": "name",
+        "text": "limit",
+        "offset": 118,
+        "line": 6,
+        "column": 17,
+        "length": 5
+      },
+      "byte_offset": 341,
+      "byte_end": 349
+    },
+    {
+      "pc": 8,
+      "operation": "LT",
+      "body_offset": 210,
+      "body_end": 221,
+      "source": {
+        "type": "<",
+        "text": "<",
+        "offset": 116,
+        "line": 6,
+        "column": 15,
+        "length": 1
+      },
+      "byte_offset": 363,
+      "byte_end": 374
+    },
+    {
+      "pc": 9,
+      "operation": "JZ",
+      "body_offset": 235,
+      "body_end": 250,
+      "source": {
+        "type": "while",
+        "text": "while",
+        "offset": 102,
+        "line": 6,
+        "column": 1,
+        "length": 5
+      },
+      "byte_offset": 388,
+      "byte_end": 403
+    },
+    {
+      "pc": 10,
+      "operation": "LOAD",
+      "body_offset": 264,
+      "body_end": 272,
+      "source": {
+        "type": "name",
+        "text": "cursor",
+        "offset": 133,
+        "line": 7,
+        "column": 7,
+        "length": 6
+      },
+      "byte_offset": 417,
+      "byte_end": 425
+    },
+    {
+      "pc": 11,
+      "operation": "CONST",
+      "body_offset": 286,
+      "body_end": 294,
+      "source": {
+        "type": "number",
+        "text": "2",
+        "offset": 142,
+        "line": 7,
+        "column": 16,
+        "length": 1
+      },
+      "byte_offset": 439,
+      "byte_end": 447
+    },
+    {
+      "pc": 12,
+      "operation": "REM",
+      "body_offset": 308,
+      "body_end": 333,
+      "source": {
+        "type": "%",
+        "text": "%",
+        "offset": 140,
+        "line": 7,
+        "column": 14,
+        "length": 1
+      },
+      "byte_offset": 461,
+      "byte_end": 486
+    },
+    {
+      "pc": 13,
+      "operation": "CONST",
+      "body_offset": 347,
+      "body_end": 355,
+      "source": {
+        "type": "number",
+        "text": "0",
+        "offset": 147,
+        "line": 7,
+        "column": 21,
+        "length": 1
+      },
+      "byte_offset": 500,
+      "byte_end": 508
+    },
+    {
+      "pc": 14,
+      "operation": "EQ",
+      "body_offset": 369,
+      "body_end": 380,
+      "source": {
+        "type": "==",
+        "text": "==",
+        "offset": 144,
+        "line": 7,
+        "column": 18,
+        "length": 2
+      },
+      "byte_offset": 522,
+      "byte_end": 533
+    },
+    {
+      "pc": 15,
+      "operation": "JZ",
+      "body_offset": 394,
+      "body_end": 409,
+      "source": {
+        "type": "if",
+        "text": "if",
+        "offset": 129,
+        "line": 7,
+        "column": 3,
+        "length": 2
+      },
+      "byte_offset": 547,
+      "byte_end": 562
+    },
+    {
+      "pc": 16,
+      "operation": "LOAD",
+      "body_offset": 423,
+      "body_end": 431,
+      "source": {
+        "type": "name",
+        "text": "total",
+        "offset": 164,
+        "line": 8,
+        "column": 13,
+        "length": 5
+      },
+      "byte_offset": 576,
+      "byte_end": 584
+    },
+    {
+      "pc": 17,
+      "operation": "LOAD",
+      "body_offset": 445,
+      "body_end": 453,
+      "source": {
+        "type": "name",
+        "text": "cursor",
+        "offset": 172,
+        "line": 8,
+        "column": 21,
+        "length": 6
+      },
+      "byte_offset": 598,
+      "byte_end": 606
+    },
+    {
+      "pc": 18,
+      "operation": "ADD",
+      "body_offset": 467,
+      "body_end": 478,
+      "source": {
+        "type": "+",
+        "text": "+",
+        "offset": 170,
+        "line": 8,
+        "column": 19,
+        "length": 1
+      },
+      "byte_offset": 620,
+      "byte_end": 631
+    },
+    {
+      "pc": 19,
+      "operation": "STORE",
+      "body_offset": 492,
+      "body_end": 504,
+      "source": {
+        "type": "name",
+        "text": "total",
+        "offset": 156,
+        "line": 8,
+        "column": 5,
+        "length": 5
+      },
+      "byte_offset": 645,
+      "byte_end": 657
+    },
+    {
+      "pc": 20,
+      "operation": "JMP",
+      "body_offset": 518,
+      "body_end": 522,
+      "source": {
+        "type": "if",
+        "text": "if",
+        "offset": 129,
+        "line": 7,
+        "column": 3,
+        "length": 2
+      },
+      "byte_offset": 671,
+      "byte_end": 675
+    },
+    {
+      "pc": 21,
+      "operation": "LOAD",
+      "body_offset": 536,
+      "body_end": 544,
+      "source": {
+        "type": "name",
+        "text": "cursor",
+        "offset": 195,
+        "line": 10,
+        "column": 12,
+        "length": 6
+      },
+      "byte_offset": 689,
+      "byte_end": 697
+    },
+    {
+      "pc": 22,
+      "operation": "CONST",
+      "body_offset": 558,
+      "body_end": 566,
+      "source": {
+        "type": "number",
+        "text": "1",
+        "offset": 204,
+        "line": 10,
+        "column": 21,
+        "length": 1
+      },
+      "byte_offset": 711,
+      "byte_end": 719
+    },
+    {
+      "pc": 23,
+      "operation": "ADD",
+      "body_offset": 580,
+      "body_end": 591,
+      "source": {
+        "type": "+",
+        "text": "+",
+        "offset": 202,
+        "line": 10,
+        "column": 19,
+        "length": 1
+      },
+      "byte_offset": 733,
+      "byte_end": 744
+    },
+    {
+      "pc": 24,
+      "operation": "STORE",
+      "body_offset": 605,
+      "body_end": 617,
+      "source": {
+        "type": "name",
+        "text": "cursor",
+        "offset": 186,
+        "line": 10,
+        "column": 3,
+        "length": 6
+      },
+      "byte_offset": 758,
+      "byte_end": 770
+    },
+    {
+      "pc": 25,
+      "operation": "JMP",
+      "body_offset": 631,
+      "body_end": 635,
+      "source": {
+        "type": "while",
+        "text": "while",
+        "offset": 102,
+        "line": 6,
+        "column": 1,
+        "length": 5
+      },
+      "byte_offset": 784,
+      "byte_end": 788
+    },
+    {
+      "pc": 26,
+      "operation": "LOAD",
+      "body_offset": 649,
+      "body_end": 657,
+      "source": {
+        "type": "name",
+        "text": "total",
+        "offset": 216,
+        "line": 13,
+        "column": 7,
+        "length": 5
+      },
+      "byte_offset": 802,
+      "byte_end": 810
+    },
+    {
+      "pc": 27,
+      "operation": "PRINT",
+      "body_offset": 671,
+      "body_end": 681,
+      "source": {
+        "type": "print",
+        "text": "print",
+        "offset": 210,
+        "line": 13,
+        "column": 1,
+        "length": 5
+      },
+      "byte_offset": 824,
+      "byte_end": 834
+    },
+    {
+      "pc": 28,
+      "operation": "LOAD",
+      "body_offset": 695,
+      "body_end": 703,
+      "source": {
+        "type": "name",
+        "text": "total",
+        "offset": 229,
+        "line": 14,
+        "column": 7,
+        "length": 5
+      },
+      "byte_offset": 848,
+      "byte_end": 856
+    },
+    {
+      "pc": 29,
+      "operation": "CONST",
+      "body_offset": 717,
+      "body_end": 725,
+      "source": {
+        "type": "number",
+        "text": "30",
+        "offset": 238,
+        "line": 14,
+        "column": 16,
+        "length": 2
+      },
+      "byte_offset": 870,
+      "byte_end": 878
+    },
+    {
+      "pc": 30,
+      "operation": "EQ",
+      "body_offset": 739,
+      "body_end": 750,
+      "source": {
+        "type": "==",
+        "text": "==",
+        "offset": 235,
+        "line": 14,
+        "column": 13,
+        "length": 2
+      },
+      "byte_offset": 892,
+      "byte_end": 903
+    },
+    {
+      "pc": 31,
+      "operation": "PRINT",
+      "body_offset": 764,
+      "body_end": 774,
+      "source": {
+        "type": "print",
+        "text": "print",
+        "offset": 223,
+        "line": 14,
+        "column": 1,
+        "length": 5
+      },
+      "byte_offset": 917,
+      "byte_end": 927
+    }
+  ]
+}

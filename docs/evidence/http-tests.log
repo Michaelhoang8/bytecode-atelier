@@ -1,0 +1,17 @@
+test_only_app_assets_are_exposed_and_head_has_no_body (test_server.StaticServerTests.test_only_app_assets_are_exposed_and_head_has_no_body) ... 127.0.0.1 - - [29/Nov/2026 12:57:55] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 12:57:55] "GET /core.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 12:57:55] "GET /legacy HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 12:57:55] "GET /language.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 12:57:55] "GET /wasm.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 12:57:55] "GET /execution-worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 12:57:55] "GET /assets/fonts/editor.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 12:57:55] "GET /.git/config HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 12:57:55] "GET /../run.py HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 12:57:55] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 12:57:55] "GET / HTTP/1.1" 400 -
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.529s
+
+OK

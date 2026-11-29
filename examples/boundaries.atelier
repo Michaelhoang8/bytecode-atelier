@@ -1,0 +1,6 @@
+// Signed i32 arithmetic wraps, except division traps.
+let largest: i32 = 2147483647;
+print largest + 1;
+print -7 / 3;
+print -7 % 3;
+print -2147483648 % -1;

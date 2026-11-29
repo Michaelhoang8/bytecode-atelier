@@ -1,0 +1,5 @@
+let counter: i32 = 0;
+while (true) {
+  counter = counter + 1;
+}
+print counter;

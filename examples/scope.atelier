@@ -1,0 +1,12 @@
+let amount: i32 = 7;
+let available: bool = true;
+
+if (available) {
+  let amount: i32 = 21;
+  print amount;
+} else {
+  print 0;
+}
+
+print amount;
+print available && (amount > 0);

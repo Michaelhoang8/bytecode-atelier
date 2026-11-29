@@ -1,0 +1,104 @@
+{
+  "recorded_at_utc": "2026-11-29T18:58:42.268032+00:00",
+  "capture_method": "Actual running local browser controlled with CUA by the root reviewer. Images are uncomposited JPEG captures, not mockups.",
+  "origin": "http://127.0.0.1:8895/",
+  "requested_viewports": {
+    "desktop": [
+      1440,
+      1000
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "dimension_note": "Image dimensions reflect the captured browser content area; the mobile document is375px wide after its scrollbar.",
+  "captured_source_sha256": {
+    "index.html": "e971215d6298b8497cf2ae32b3ae97256dab13240780eaea0f3ab1a845bd3469",
+    "app.js": "ffefcca1e72c84e134ddbf52f95129812d02aa98df7ee745a3f6c239038cb25c",
+    "style.css": "6be55f72b4a974cab302ef28c42b88cd02432ad9e153aab51abb8ac71fea66cc",
+    "language.js": "ab208e1c4dd074d8a4abacd1416681ce09f217619c43a3c500914a621cdf0d35",
+    "machine.js": "f37019ec1fe0528d6dc70911eb707b9234040fb6df375ce911e3afb82430d933",
+    "wasm.js": "fd1d002c6466ec795959939f158cfc76365e9cf2e7e348af401a84dfabef0ec9",
+    "execution-worker.js": "a34ebe356fcd7643d8b519cb2ce4c1fd36cdd779c74ed1b0a84664d98506bec5",
+    "examples.js": "2728f753c067997de524717236f5676e433a02b00f9189398abb1a647033429d"
+  },
+  "post_capture_changes": [
+    "index.html heading Backend agreement changed to Last full execution to distinguish a retained comparison from stepped interpreter state.",
+    "index.html helper Values written by the last instruction changed to Values changed by the last instruction; no execution behavior changed."
+  ],
+  "images": [
+    {
+      "file": "docs/screenshots/workbench.jpg",
+      "sha256": "b7c24aad8ed9fb210aa2b160bdf86ea30cd019491d262d5a931b9209a200d515",
+      "bytes": 99000,
+      "width": 1425,
+      "height": 990,
+      "captured_file_mtime_utc": "2026-11-29T18:55:10.995202+00:00",
+      "workflow": "Compile built-in even-sum, then Run both backends: 226 steps, outputs 30 and true, 934-byte actual Wasm; internal IR scroll retains the workspace."
+    },
+    {
+      "file": "docs/screenshots/debugger.jpg",
+      "sha256": "e8f5b8855f85bd5f7f235c40d4c682fe468026c60a7579c612fddabe9869d4f9",
+      "bytes": 98549,
+      "width": 1425,
+      "height": 990,
+      "captured_file_mtime_utc": "2026-11-29T18:55:11.374990+00:00",
+      "workflow": "After the complete comparison, Back restores interpreter step225 and only output30. The comparison strip retains the prior full run; Step was separately observed restoring226 and both outputs."
+    },
+    {
+      "file": "docs/screenshots/wasm.jpg",
+      "sha256": "49affb40b319772f5579e32a8e062f84fff826aac37e862ce640fba369dc7f12",
+      "bytes": 93903,
+      "width": 1425,
+      "height": 990,
+      "captured_file_mtime_utc": "2026-11-29T18:55:28.140080+00:00",
+      "workflow": "Switch the compiled example to Wasm bytes; inspect actual byte ranges and download the emitted module."
+    },
+    {
+      "file": "docs/screenshots/control-flow.jpg",
+      "sha256": "092bd2c5b8b6af18598325b2af6d0acc2ef0bd443b3dd97fb102bdb7dd46c59c",
+      "bytes": 92588,
+      "width": 1425,
+      "height": 990,
+      "captured_file_mtime_utc": "2026-11-29T18:55:21.602781+00:00",
+      "workflow": "Switch to Control flow and inspect basic blocks/edges derived from current typed IR."
+    },
+    {
+      "file": "docs/screenshots/diagnostic.jpg",
+      "sha256": "547e11f5d7acb85e6c5288aa7b59996ad7a43c9f8eb4afa23c97ce32ab8aa882",
+      "bytes": 85269,
+      "width": 1425,
+      "height": 990,
+      "captured_file_mtime_utc": "2026-11-29T18:55:50.426482+00:00",
+      "workflow": "Load runtime-fault example, compile and run both: output41 retained, seven steps, matching zero-divisor trap at line3 column10."
+    },
+    {
+      "file": "docs/screenshots/mobile.jpg",
+      "sha256": "a55fb2457287d8a7cb22ef0f873e5ca9142c71d8a76d4208ea21cf9226cfe266",
+      "bytes": 32311,
+      "width": 375,
+      "height": 812,
+      "captured_file_mtime_utc": "2026-11-29T18:56:01.449034+00:00",
+      "workflow": "Run even-sum at the 390x844 mobile viewport; responsive stacked editor and source scrolling, no fabricated screenshot layout."
+    }
+  ],
+  "download_verification": {
+    "module_sha256": "a86b2d7be4c7f42e74e442fc649b4496a3cb1e61206c2e251c1d735d23d50df7",
+    "module_bytes": 934,
+    "byte_equal_to": "examples/even-sum.wasm",
+    "actual_node_webassembly_validate": true,
+    "browser_report": "docs/evidence/browser-execution.json",
+    "browser_report_sha256": "7f99473cac0b28c8cb6d14adaf35a980c853c4392251f115619a74535887a643"
+  },
+  "observed_checks": [
+    "Actual VM/Wasm agreement and output",
+    "Back225/Step226 output restoration",
+    "Runtime fault and preserved earlier output",
+    "IR/CFG/binary inspection",
+    "Downloaded module/report integrity",
+    "Desktop bounded internal scrolling",
+    "Mobile stacked source editor"
+  ],
+  "limits": "No automated browser CI, performance benchmark, arbitrary browser coverage or browser cancellation-race execution is claimed. Module/VM failure contracts additionally have executed Node tests."
+}

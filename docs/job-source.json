@@ -1,0 +1,61 @@
+{
+  "id": "intel-compiler",
+  "employer": "Intel",
+  "title": "Compiler Engineer for AI Tile-based DSL",
+  "url": "https://intel.wd1.myworkdayjobs.com/External/job/Canada-Toronto/Compiler-Engineer-for-AI-Tile-based-DSL_JR0288443",
+  "official_api": "https://intel.wd1.myworkdayjobs.com/wday/cxs/intel/External/job/Canada-Toronto/Compiler-Engineer-for-AI-Tile-based-DSL_JR0288443",
+  "location": "Toronto, Canada; hybrid",
+  "seniority": "College Grad; 1+ year combined relevant C/C++ and compiler experience",
+  "fit_note": "Early-career college-graduate reference requiring relevant C/C++ and compiler experience; no immigration sponsorship. This implementation uses JavaScript/WebAssembly and does not claim LLVM/MLIR or Intel product experience.",
+  "status": "live_verified_earlier_same_day_by_root_recheck_rate_limited",
+  "verification": "The full official Workday JSON was read on 2026-11-29 at 05:49 UTC and its hash and factual fields retained. A later same-day recheck received an official HTML shell and an API 429 response; no retries or raw JSON archive are claimed.",
+  "source_sha256": "8fbe86d77cf9b4efd2117223c6e9b3238a84986ad42879f28fcbf200ab027d85",
+  "date_evidence": {
+    "startDate": "2026-11-04",
+    "verified_at_utc": "2026-11-29T05:49:00Z",
+    "kind": "Official Workday jobPostingInfo retained by root"
+  },
+  "skills": [
+    "C/C++",
+    "LLVM/MLIR",
+    "compiler middle-end/backend",
+    "tile lowering/vectorization",
+    "regression tests",
+    "performance debugging"
+  ],
+  "responsibility_summary": "Build compiler features for a tile-oriented DSL and investigate correctness/performance through LLVM/MLIR. This supports real source/IR tooling, while hardware and OS simulators are only adjacent skill demonstrations.",
+  "project": "Bytecode Atelier",
+  "mapping": {
+    "Compiler pipeline": "Typed parsing, lexical scope checks, literal folding, IR control flow, actual WebAssembly binary lowering",
+    "Regression/correctness": "VM/Wasm differential execution, independent BigInt and closed-form references, native traps and bounded execution",
+    "Visual debugging": "Source spans, reversible IR stepper, actual CFG and custom operation byte-range map",
+    "Scope gaps": [
+      "JavaScript implementation, not C++",
+      "No LLVM or MLIR dependency",
+      "No Intel AI tile DSL or hardware implementation",
+      "No vectorization, production optimization or performance claim"
+    ]
+  },
+  "formal_references": [
+    {
+      "url": "https://webassembly.github.io/spec/core/exec/numerics.html",
+      "purpose": "Signed i32 wrap, division and remainder semantics",
+      "accessed": "2026-11-29"
+    },
+    {
+      "url": "https://webassembly.github.io/spec/core/binary/instructions.html",
+      "purpose": "Actual control and integer opcode encodings",
+      "accessed": "2026-11-29"
+    },
+    {
+      "url": "https://webassembly.github.io/spec/core/binary/modules.html",
+      "purpose": "Binary section, import, export and code layout",
+      "accessed": "2026-11-29"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiate_static",
+      "purpose": "JavaScript runtime instantiation interface",
+      "accessed": "2026-11-29"
+    }
+  ]
+}

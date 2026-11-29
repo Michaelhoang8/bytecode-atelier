@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bytecode Atelier</title>
+    <link rel="stylesheet" href="legacy-style.css" />
+    <script type="module" src="legacy-app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Skip to debugger</a>
+    <header>
+      <h1>Bytecode Atelier</h1>
+      <nav>
+        <button id="artifacts-open">Compiler output</button
+        ><button id="guide-open">Files & language</button>
+      </nav>
+    </header>
+    <div class="debug-toolbar">
+      <label class="example-label"
+        >Example<select id="examples">
+          <option value="arithmetic">Arithmetic</option>
+          <option value="state">Assignments</option>
+          <option value="failure">Division by zero</option>
+        </select></label
+      ><label class="check"
+        ><input id="optimize" type="checkbox" checked /> Fold constant expressions</label
+      >
+      <div class="execution">
+        <button id="compile" class="primary">Compile</button><button id="run" disabled>Run</button
+        ><button id="step" disabled>Step →</button><button id="back" disabled>← Back</button
+        ><button id="reset" disabled>Reset</button>
+      </div>
+    </div>
+    <main id="workspace" tabindex="-1">
+      <section class="source pane">
+        <div class="pane-heading">
+          <h2>Source</h2>
+          <span>.atelier</span>
+        </div>
+        <div class="editor">
+          <pre id="line-numbers" aria-hidden="true"></pre>
+          <label for="source" class="sr-only">Program source</label
+          ><textarea
+            id="source"
+            maxlength="32000"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            aria-describedby="syntax-help"
+          ></textarea>
+        </div>
+        <p id="syntax-help">Ctrl / ⌘ + Enter · compile and run</p>
+      </section>
+      <section class="machine pane">
+        <div class="pane-heading">
+          <h2>Bytecode</h2>
+          <span id="phase">AWAITING SOURCE</span>
+        </div>
+        <div class="code-scroll" tabindex="0" role="region" aria-label="Bytecode instructions">
+          <table>
+            <thead>
+              <tr>
+                <th>PC</th>
+                <th>Instruction</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody id="code-list">
+              <tr>
+                <td colspan="3" class="empty">
+                  Your source becomes a sequence<br />of small, visible operations.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="pages" class="pagination" hidden>
+          <button id="previous">Previous</button><span id="page-range"></span
+          ><button id="next">Next</button>
+        </div>
+      </section>
+      <aside class="state pane">
+        <section>
+          <h2>Stack <small>bottom → top</small></h2>
+          <div id="stack" class="stack"></div>
+        </section>
+        <section>
+          <h2>Variables</h2>
+          <dl id="variables"></dl>
+        </section>
+        <section class="output-pane">
+          <h2>Output</h2>
+          <pre id="output" aria-label="Program output"></pre>
+        </section>
+      </aside>
+    </main>
+    <footer>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <p id="metrics"></p>
+    </footer>
+    <dialog id="artifacts-panel" aria-label="Compiler output">
+      <button id="artifacts-close" class="close" aria-label="Close compiler output">×</button>
+      <section class="artifacts">
+        <div class="section-head">
+          <h2>Compiler output</h2>
+          <button id="export" disabled>Export report</button>
+        </div>
+
+        <div class="artifact-grid">
+          <details>
+            <summary>Token stream <span id="token-count">—</span></summary>
+            <pre id="tokens">Compile a program first.</pre>
+          </details>
+          <details>
+            <summary>Syntax tree</summary>
+            <pre id="ast">Compile a program first.</pre>
+          </details>
+          <details>
+            <summary>Optimization journal <span id="fold-count">—</span></summary>
+            <pre id="folds">Compile a program first.</pre>
+          </details>
+        </div>
+      </section>
+    </dialog>
+    <dialog id="guide-panel" aria-label="Files and language">
+      <button id="guide-close" class="close" aria-label="Close files and language">×</button>
+      <details class="secondary" open>
+        <summary>Files & language guide</summary>
+        <div class="file-tools">
+          <label class="file"
+            >Open program<input id="file" type="file" accept=".atelier,.txt,text/plain" /></label
+          ><button id="save-source">Save source</button>
+        </div>
+        <p>
+          Declare a variable with <code>let count = 3;</code>, change it with
+          <code>count = count + 1;</code>, and display it with <code>print count;</code>. Names are
+          case-sensitive.
+        </p>
+        <p>
+          Decimal arithmetic uses JavaScript numbers, bounded to ±1e12. Division returns a decimal;
+          % is remainder. No loops, functions, strings, or network access. Source limit: 32,000
+          characters; 4,000 tokens; 256 statements.
+        </p>
+      </details>
+    </dialog>
+  </body>
+</html>

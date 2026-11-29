@@ -1,0 +1,14 @@
+// Sum the even integers below twelve.
+let limit: i32 = 12;
+let cursor: i32 = 0;
+let total: i32 = 0;
+
+while (cursor < limit) {
+  if (cursor % 2 == 0) {
+    total = total + cursor;
+  }
+  cursor = cursor + 1;
+}
+
+print total;
+print total == 30;

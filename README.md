@@ -1,78 +1,64 @@
 # Bytecode Atelier
 
-A browser-local compiler workbench for a small arithmetic language. Write source, inspect its tokens and syntax tree, compare constant-folded bytecode, and step a reversible stack machine forward or backward.
+A typed-language compiler workbench with a reversible IR debugger and an actual WebAssembly backend. Edit source, follow control flow, inspect emitted bytes, and compare the two executions.
 
-![Bytecode Atelier workbench](docs/workbench.png)
+![Running typed compiler workbench](docs/screenshots/workbench.jpg)
 
-## Interface
-
-The debugger keeps source, bytecode, and machine state in adjacent panes. A shared toolbar compiles, runs, steps, reverses, and resets execution. The source editor has synchronized line numbers, and the active instruction scrolls into view. Variables and output remain visible while stepping; compiler artifacts and file/language controls open separately. Narrow screens place machine state below the two code panes.
-
-## Start
+## Run
 
 ```sh
-python run.py
+python run.py --port 8895
 ```
 
-Open http://127.0.0.1:8000/. Python 3.11+ is sufficient to serve the app; there are no Python or npm runtime dependencies. Use `--port 8820` for a different local port. A current browser with JavaScript modules is required. Source is processed in the browser, not sent to the server or saved automatically.
+Open **http://127.0.0.1:8895/** in a current browser. Python 3.11+ serves the allowlisted files; compilation and execution stay in the browser. No package installation, cloud account or API key is needed. Fonts are served locally.
 
-## Try it
+The initial example compiles a typed loop that sums even integers. Choose **Run both backends** to execute the IR interpreter and instantiate the generated WebAssembly module. Both print `30` and `true`, with identical variables and fuel consumption. **Step**, **Back** and **Reset** operate on the interpreter; selecting an instruction highlights its source and actual emitted byte range. **Last full execution** preserves the most recent complete comparison while you step through interpreter states.
 
-1. Compile the sample. Its constant postage expression becomes one `PUSH` instruction.
-2. Step once to push the price, then step again to store it. Inspect the stack and variables.
-3. Run to the end. The sample prints `80` and `26.666666666666668`.
-4. Use Back to reverse instructions, including printed output and variable assignments.
-5. Choose **Division by zero**. Execution prints `12`, then stops at division by zero and selects the `/` token in the editor. The previous output remains.
+## In practice
 
-Ctrl/⌘ + Enter compiles and runs. Source-location buttons select their original token. Source files and complete JSON reports can be downloaded; opening a UTF-8 `.atelier` or text file preserves its contents without running it. A delayed import cannot overwrite edits or a newer selection.
+| Reversible execution | Actual emitted module |
+| --- | --- |
+| ![Debugger showing typed variables and source-mapped instructions](docs/screenshots/debugger.jpg) | ![Wasm byte inspector with actual module offsets](docs/screenshots/wasm.jpg) |
 
-## Language
+| Control flow | Native trap comparison |
+| --- | --- |
+| ![Graph derived from compiled basic blocks and branches](docs/screenshots/control-flow.jpg) | ![Matching interpreter and Wasm runtime fault](docs/screenshots/diagnostic.jpg) |
+
+[Mobile workbench](docs/screenshots/mobile.jpg). These are captures of the running app; [capture provenance](docs/evidence/screenshots.json) records the workflows and image hashes.
+
+## Language and semantics
 
 ```text
-// Define, calculate, mutate, print.
-let width = 12;
-let height = 3 + 4;
-let area = width * height;
-print area;
-area = area / 2;
-print area;
+let limit: i32 = 12;
+let cursor: i32 = 0;
+let total: i32 = 0;
+
+while (cursor < limit) {
+  if (cursor % 2 == 0) {
+    total = total + cursor;
+  }
+  cursor = cursor + 1;
+}
+
+print total;
+print total == 30;
 ```
 
-```ebnf
-program    = statement* ;
-statement  = "let" name "=" expression ";"
-           | name "=" expression ";"
-           | "print" expression ";" ;
-expression = additive ;
-additive   = product (("+" | "-") product)* ;
-product    = unary (("*" | "/" | "%") unary)* ;
-unary      = ("+" | "-") unary | primary ;
-primary    = number | name | "(" expression ")" ;
-```
+- Explicit `i32` and `bool`, block scope and shadowing; no implicit numeric/boolean conversion.
+- Signed 32-bit wrapping add/subtract/multiply; division truncates toward zero. Zero divisors and `MIN_INT / -1` trap; `MIN_INT % -1` returns zero.
+- `if`/`else`, `while`, comparisons, equality and short-circuit `&&`/`||`.
+- Literal folding preserves runtime faults and prior output. It does not propagate mutable values or reassociate arithmetic.
+- One fuel unit per IR instruction, before effects, shared by both backends. Optimized and unoptimized programs have different instruction counts; the budget applies to the selected compiled version.
 
-Names match `[A-Za-z_][A-Za-z_0-9]*`, are case-sensitive, and must be declared before use. `let` and `print` are reserved. Duplicate declarations fail; assignment updates an existing variable. Number literals are digits with an optional decimal fraction (`12`, `12.5`); exponent notation and leading-dot decimals are not supported. Unary minus supplies negative values. Comments begin with `//` and end at the next newline.
+The original double-arithmetic language, UI and tested stack machine remain at **/legacy** and in `core.js`. Existing source is not silently reinterpreted as typed i32 code. The new version uses a separate checked language and three-address IR. [Full grammar and numerical contract](docs/LANGUAGE.md).
 
-Arithmetic uses JavaScript's finite double-precision numbers, bounded to ±1e12. Division returns a decimal and `%` is remainder, including negative operands. There are no strings, comparisons, loops, functions, imports, or host-language evaluation. This is a deliberately small educational language, not a production compiler or a sandbox for arbitrary JavaScript.
+## Real compilation, inspectable evidence
 
-## Pipeline and decisions
+`language.js` performs tokenization, parsing, lexical/type checks, folding and control-flow lowering. `machine.js` executes the typed IR with at most 256 reversible states. `wasm.js` emits a binary module with real i32 arithmetic/control instructions, typed globals and a function export. It calls `WebAssembly.validate`, instantiates the bytes and invokes the exported function. Only fuel metering and typed output are host imports; arithmetic and branching execute in WebAssembly.
 
-- **Tokenizer:** source offsets and one-based line/column spans, including comments and CRLF input.
-- **Parser:** precedence climbing, left-associative binary operations, tighter unary signs, explicit statement terminators.
-- **Semantic pass:** declaration-before-use, duplicate detection, and valid assignment targets.
-- **Optimizer:** bottom-up literal constant folding. It does not propagate mutable variables, reassociate expressions, or erase runtime faults. An invalid constant division is retained so earlier observable output occurs before its fault.
-- **Emitter:** `PUSH`, `LOAD`, `STORE`, `NEG`, `ADD`, `SUB`, `MUL`, `DIV`, `MOD`, and `PRINT`, each mapped to a source location.
-- **VM:** explicit stack, program counter, variable map, output buffer, and bounded snapshot history. Faulting arithmetic leaves its operands intact. Back restores up to 256 previous states; Reset starts the same compiled code again.
+The explicit program-counter dispatch loop is intentionally simple. This is **not** an LLVM/MLIR implementation, a production optimizer, an Intel hardware compiler or a speed benchmark. The custom source map relates IR operations to source spans and binary byte ranges; it is not a standard DWARF or JavaScript source-map implementation.
 
-Source is limited to 32,000 characters, 4,000 tokens, 256 statements, and 128 levels of expression nesting/tree depth. Imported files have a 128 KB byte limit and must also meet the source-character limit. Bytecode views page at 80 rows; token previews stop at 200 while exports preserve all tokens. Compilation failure or an input edit clears stale executable results.
-
-`core.js` is independent of the DOM and can also be imported in Node:
-
-```js
-import {compile, Machine} from './core.js';
-const report = compile('print 2 + 3 * 4;');
-const machine = new Machine(report.code);
-console.log(machine.run().output); // [14]
-```
+The running app downloads source, `.wasm`, the complete custom source map and a hash-bound execution report. Checked-in [example Wasm](examples/even-sum.wasm), [its map](examples/even-sum-map.json) and [12 executed comparisons](docs/evidence/compiler.json) can be reviewed without running the UI. The programs are original controlled examples, not external production workloads.
 
 ## Verification
 
@@ -80,10 +66,15 @@ console.log(machine.run().output); // [14]
 node --test
 npm run check
 python -m unittest discover -s tests -v
+npm run evidence
 ```
 
-Tests cover arithmetic semantics, lexical spans, semantic failures, runtime faults, reverse execution, resource bounds, malformed bytecode, and 250 deterministic optimized/unoptimized equivalence cases. The local server test verifies asset routing, HEAD, loopback Host validation, and refusal to expose repository internals. CI runs Node 22 and 24 on Linux and Node 24 on Windows.
+Node 22+ is needed only for verification. The suite has **23 Node tests**: 11 preserved arithmetic-VM tests and 12 new typed/backend tests. It includes 250 fixed-seed arithmetic programs, each optimized and unoptimized, checked against an independent BigInt reference, plus 80 loop/branch programs checked against closed-form sums. Other cases exercise native integer traps, short circuits, scoped bindings, fuel boundaries, reverse execution, source offsets, LEB encodings, corrupted IR, truncated Wasm, async caller-mutation isolation and resource limits.
 
-Browser verification exercised compile/run/step/back, stale-result invalidation, diagnostic selection, and the exported JSON report. No browser automation dependency is required to run the app or its unit tests.
+The Python server test checks real HTTP asset routing, binary font access, HEAD, CSP, loopback Host validation and repository-file refusal. CI runs Node 22/24 on Ubuntu 24.04 and Node 24 on Windows, executes the actual Wasm comparisons offline, and retains the generated module/report artifacts. [Validation details](docs/VALIDATION.md).
 
-The optional Python launcher serves only the four frontend assets and binds to loopback. Its content-security policy disables network connections from the page. It is a local development server, not an internet deployment server.
+## Job reference
+
+The rebuild is informed by Intel's [Compiler Engineer for AI Tile-based DSL, Toronto](https://intel.wd1.myworkdayjobs.com/External/job/Canada-Toronto/Compiler-Engineer-for-AI-Tile-based-DSL_JR0288443), posted 4 November 2026 and verified through the official Workday API on 29 November. Its compiler-pipeline, backend and regression responsibilities motivate executable lowering and differential correctness checks. The posting asks for C/C++ and LLVM/MLIR; this JavaScript/WebAssembly project demonstrates adjacent compiler concepts and does not claim that stack or employer affiliation. [Verification record and mapping](docs/job-source.json).
+
+[Architecture](docs/ARCHITECTURE.md) · [Interview guide](docs/INTERVIEW.md) · [Asset provenance](docs/PROVENANCE.md) · [MIT license](LICENSE)

@@ -1,0 +1,875 @@
+{
+  "format": "atelier/compiler-evidence-v2",
+  "generated_at_utc": "2026-11-29T18:57:56.080Z",
+  "node": "v24.20.0",
+  "runtime": "Actual WebAssembly.validate, WebAssembly.Module, WebAssembly.instantiate and exported run execution in Node",
+  "fixtures": "Original controlled programs, not external workloads or production compiler benchmarks",
+  "sources": {
+    "core.js": "d4abdb8edfb22ccc8adaade1368e52a3904486e762557a8f2833a1241be0df73",
+    "language.js": "ab208e1c4dd074d8a4abacd1416681ce09f217619c43a3c500914a621cdf0d35",
+    "machine.js": "f37019ec1fe0528d6dc70911eb707b9234040fb6df375ce911e3afb82430d933",
+    "wasm.js": "fd1d002c6466ec795959939f158cfc76365e9cf2e7e348af401a84dfabef0ec9",
+    "examples.js": "2728f753c067997de524717236f5676e433a02b00f9189398abb1a647033429d",
+    "execution-worker.js": "a34ebe356fcd7643d8b519cb2ce4c1fd36cdd779c74ed1b0a84664d98506bec5",
+    "scripts/evidence.mjs": "a26ee0863008eed465ed6063e078460b7d4876585a3aff60ce1b0c7767d3259d"
+  },
+  "cases": [
+    {
+      "example": "sum",
+      "source_sha256": "d6eb5abcf5ef1fdc412a2de45504ad39f73a4168390b333a820ae86beb88e599",
+      "optimize": false,
+      "ir_instructions": 32,
+      "original_instructions": 32,
+      "folds": 0,
+      "wasm_bytes": 934,
+      "wasm_sha256": "a86b2d7be4c7f42e74e442fc649b4496a3cb1e61206c2e251c1d735d23d50df7",
+      "module_imports": [
+        {
+          "module": "host",
+          "name": "tick",
+          "kind": "function"
+        },
+        {
+          "module": "host",
+          "name": "print",
+          "kind": "function"
+        }
+      ],
+      "equal": true,
+      "vm": {
+        "values": [
+          12,
+          12,
+          30
+        ],
+        "initialized": [
+          true,
+          true,
+          true
+        ],
+        "output": [
+          {
+            "type": "i32",
+            "value": 30
+          },
+          {
+            "type": "bool",
+            "value": true
+          }
+        ],
+        "steps": 226,
+        "error": null
+      },
+      "wasm": {
+        "values": [
+          12,
+          12,
+          30
+        ],
+        "initialized": [
+          true,
+          true,
+          true
+        ],
+        "output": [
+          {
+            "type": "i32",
+            "value": 30
+          },
+          {
+            "type": "bool",
+            "value": true
+          }
+        ],
+        "steps": 226,
+        "error": null
+      }
+    },
+    {
+      "example": "sum",
+      "source_sha256": "d6eb5abcf5ef1fdc412a2de45504ad39f73a4168390b333a820ae86beb88e599",
+      "optimize": true,
+      "ir_instructions": 32,
+      "original_instructions": 32,
+      "folds": 0,
+      "wasm_bytes": 934,
+      "wasm_sha256": "a86b2d7be4c7f42e74e442fc649b4496a3cb1e61206c2e251c1d735d23d50df7",
+      "module_imports": [
+        {
+          "module": "host",
+          "name": "tick",
+          "kind": "function"
+        },
+        {
+          "module": "host",
+          "name": "print",
+          "kind": "function"
+        }
+      ],
+      "equal": true,
+      "vm": {
+        "values": [
+          12,
+          12,
+          30
+        ],
+        "initialized": [
+          true,
+          true,
+          true
+        ],
+        "output": [
+          {
+            "type": "i32",
+            "value": 30
+          },
+          {
+            "type": "bool",
+            "value": true
+          }
+        ],
+        "steps": 226,
+        "error": null
+      },
+      "wasm": {
+        "values": [
+          12,
+          12,
+          30
+        ],
+        "initialized": [
+          true,
+          true,
+          true
+        ],
+        "output": [
+          {
+            "type": "i32",
+            "value": 30
+          },
+          {
+            "type": "bool",
+            "value": true
+          }
+        ],
+        "steps": 226,
+        "error": null
+      }
+    },
+    {
+      "example": "scope",
+      "source_sha256": "daa95461d72899b34a4143070d550f90b0efbf227714b59a18270d294961458c",
+      "optimize": false,
+      "ir_instructions": 23,
+      "original_instructions": 23,
+      "folds": 0,
+      "wasm_bytes": 707,
+      "wasm_sha256": "c0d812cb57835f88b28f8b83f4e00c9ace281a229169c43b1e91e00245c118d2",
+      "module_imports": [
+        {
+          "module": "host",
+          "name": "tick",
+          "kind": "function"
+        },
+        {
+          "module": "host",
+          "name": "print",
+          "kind": "function"
+        }
+      ],
+      "equal": true,
+      "vm": {
+        "values": [
+          7,
+          1,
+          21
+        ],
+        "initialized": [
+          true,
+          true,
+          true
+        ],
+        "output": [
+          {
+            "type": "i32",
+            "value": 21
+          },
+          {
+            "type": "i32",
+            "value": 7
+          },
+          {
+            "type": "bool",
+            "value": true
+          }
+        ],
+        "steps": 21,
+        "error": null
+      },
+      "wasm": {
+        "values": [
+          7,
+          1,
+          21
+        ],
+        "initialized": [
+          true,
+          true,
+          true
+        ],
+        "output": [
+          {
+            "type": "i32",
+            "value": 21
+          },
+          {
+            "type": "i32",
+            "value": 7
+          },
+          {
+            "type": "bool",
+            "value": true
+          }
+        ],
+        "steps": 21,
+        "error": null
+      }
+    },
+    {
+      "example": "scope",
+      "source_sha256": "daa95461d72899b34a4143070d550f90b0efbf227714b59a18270d294961458c",
+      "optimize": true,
+      "ir_instructions": 23,
+      "original_instructions": 23,
+      "folds": 0,
+      "wasm_bytes": 707,
+      "wasm_sha256": "c0d812cb57835f88b28f8b83f4e00c9ace281a229169c43b1e91e00245c118d2",
+      "module_imports": [
+        {
+          "module": "host",
+          "name": "tick",
+          "kind": "function"
+        },
+        {
+          "module": "host",
+          "name": "print",
+          "kind": "function"
+        }
+      ],
+      "equal": true,
+      "vm": {
+        "values": [
+          7,
+          1,
+          21
+        ],
+        "initialized": [
+          true,
+          true,
+          true
+        ],
+        "output": [
+          {
+            "type": "i32",
+            "value": 21
+          },
+          {
+            "type": "i32",
+            "value": 7
+          },
+          {
+            "type": "bool",
+            "value": true
+          }
+        ],
+        "steps": 21,
+        "error": null
+      },
+      "wasm": {
+        "values": [
+          7,
+          1,
+          21
+        ],
+        "initialized": [
+          true,
+          true,
+          true
+        ],
+        "output": [
+          {
+            "type": "i32",
+            "value": 21
+          },
+          {
+            "type": "i32",
+            "value": 7
+          },
+          {
+            "type": "bool",
+            "value": true
+          }
+        ],
+        "steps": 21,
+        "error": null
+      }
+    },
+    {
+      "example": "wrap",
+      "source_sha256": "ca7764d621fb9963f51f3c1e841349c682e7bd4a2f3acbc54363604c35baf8f1",
+      "optimize": false,
+      "ir_instructions": 21,
+      "original_instructions": 21,
+      "folds": 0,
+      "wasm_bytes": 695,
+      "wasm_sha256": "4abdee9fe0cef7c741e82b428476f63056193f2a58cd5946f91334580377ba60",
+      "module_imports": [
+        {
+          "module": "host",
+          "name": "tick",
+          "kind": "function"
+        },
+        {
+          "module": "host",
+          "name": "print",
+          "kind": "function"
+        }
+      ],
+      "equal": true,
+      "vm": {
+        "values": [
+          2147483647
+        ],
+        "initialized": [
+          true
+        ],
+        "output": [
+          {
+            "type": "i32",
+            "value": -2147483648
+          },
+          {
+            "type": "i32",
+            "value": -2
+          },
+          {
+            "type": "i32",
+            "value": -1
+          },
+          {
+            "type": "i32",
+            "value": 0
+          }
+        ],
+        "steps": 21,
+        "error": null
+      },
+      "wasm": {
+        "values": [
+          2147483647
+        ],
+        "initialized": [
+          true
+        ],
+        "output": [
+          {
+            "type": "i32",
+            "value": -2147483648
+          },
+          {
+            "type": "i32",
+            "value": -2
+          },
+          {
+            "type": "i32",
+            "value": -1
+          },
+          {
+            "type": "i32",
+            "value": 0
+          }
+        ],
+        "steps": 21,
+        "error": null
+      }
+    },
+    {
+      "example": "wrap",
+      "source_sha256": "ca7764d621fb9963f51f3c1e841349c682e7bd4a2f3acbc54363604c35baf8f1",
+      "optimize": true,
+      "ir_instructions": 12,
+      "original_instructions": 21,
+      "folds": 6,
+      "wasm_bytes": 411,
+      "wasm_sha256": "bd8fedef3073cccffc6f32f5583db8769982dc9239b7671678bcb37dc85e5d68",
+      "module_imports": [
+        {
+          "module": "host",
+          "name": "tick",
+          "kind": "function"
+        },
+        {
+          "module": "host",
+          "name": "print",
+          "kind": "function"
+        }
+      ],
+      "equal": true,
+      "vm": {
+        "values": [
+          2147483647
+        ],
+        "initialized": [
+          true
+        ],
+        "output": [
+          {
+            "type": "i32",
+            "value": -2147483648
+          },
+          {
+            "type": "i32",
+            "value": -2
+          },
+          {
+            "type": "i32",
+            "value": -1
+          },
+          {
+            "type": "i32",
+            "value": 0
+          }
+        ],
+        "steps": 12,
+        "error": null
+      },
+      "wasm": {
+        "values": [
+          2147483647
+        ],
+        "initialized": [
+          true
+        ],
+        "output": [
+          {
+            "type": "i32",
+            "value": -2147483648
+          },
+          {
+            "type": "i32",
+            "value": -2
+          },
+          {
+            "type": "i32",
+            "value": -1
+          },
+          {
+            "type": "i32",
+            "value": 0
+          }
+        ],
+        "steps": 12,
+        "error": null
+      }
+    },
+    {
+      "example": "short",
+      "source_sha256": "cb8dafedb42b0f12169f60ff416da0ca9122f3038558c9674ba8480406abb869",
+      "optimize": false,
+      "ir_instructions": 30,
+      "original_instructions": 30,
+      "folds": 0,
+      "wasm_bytes": 905,
+      "wasm_sha256": "37abd613df0fee9ca955887381d265ddf9321317b63e206586c1a63c93ba7ca5",
+      "module_imports": [
+        {
+          "module": "host",
+          "name": "tick",
+          "kind": "function"
+        },
+        {
+          "module": "host",
+          "name": "print",
+          "kind": "function"
+        }
+      ],
+      "equal": true,
+      "vm": {
+        "values": [
+          1
+        ],
+        "initialized": [
+          true
+        ],
+        "output": [
+          {
+            "type": "bool",
+            "value": false
+          },
+          {
+            "type": "bool",
+            "value": true
+          },
+          {
+            "type": "bool",
+            "value": true
+          }
+        ],
+        "steps": 18,
+        "error": null
+      },
+      "wasm": {
+        "values": [
+          1
+        ],
+        "initialized": [
+          true
+        ],
+        "output": [
+          {
+            "type": "bool",
+            "value": false
+          },
+          {
+            "type": "bool",
+            "value": true
+          },
+          {
+            "type": "bool",
+            "value": true
+          }
+        ],
+        "steps": 18,
+        "error": null
+      }
+    },
+    {
+      "example": "short",
+      "source_sha256": "cb8dafedb42b0f12169f60ff416da0ca9122f3038558c9674ba8480406abb869",
+      "optimize": true,
+      "ir_instructions": 28,
+      "original_instructions": 30,
+      "folds": 1,
+      "wasm_bytes": 858,
+      "wasm_sha256": "e5e0e05d211af1b3aad0a7caa7468e12ef60bd5426728754bf7aca96ec3f942b",
+      "module_imports": [
+        {
+          "module": "host",
+          "name": "tick",
+          "kind": "function"
+        },
+        {
+          "module": "host",
+          "name": "print",
+          "kind": "function"
+        }
+      ],
+      "equal": true,
+      "vm": {
+        "values": [
+          1
+        ],
+        "initialized": [
+          true
+        ],
+        "output": [
+          {
+            "type": "bool",
+            "value": false
+          },
+          {
+            "type": "bool",
+            "value": true
+          },
+          {
+            "type": "bool",
+            "value": true
+          }
+        ],
+        "steps": 16,
+        "error": null
+      },
+      "wasm": {
+        "values": [
+          1
+        ],
+        "initialized": [
+          true
+        ],
+        "output": [
+          {
+            "type": "bool",
+            "value": false
+          },
+          {
+            "type": "bool",
+            "value": true
+          },
+          {
+            "type": "bool",
+            "value": true
+          }
+        ],
+        "steps": 16,
+        "error": null
+      }
+    },
+    {
+      "example": "fault",
+      "source_sha256": "e7cdee081d25f2349a44f416184679d5172a814bb8bfedef53a3432fa429cc4c",
+      "optimize": false,
+      "ir_instructions": 10,
+      "original_instructions": 10,
+      "folds": 0,
+      "wasm_bytes": 398,
+      "wasm_sha256": "65104a22ebe31e66151a6abbe774f04a859442aa307046d3fcce65c9b82ad070",
+      "module_imports": [
+        {
+          "module": "host",
+          "name": "tick",
+          "kind": "function"
+        },
+        {
+          "module": "host",
+          "name": "print",
+          "kind": "function"
+        }
+      ],
+      "equal": true,
+      "vm": {
+        "values": [
+          0
+        ],
+        "initialized": [
+          true
+        ],
+        "output": [
+          {
+            "type": "i32",
+            "value": 41
+          }
+        ],
+        "steps": 7,
+        "error": {
+          "message": "Integer division or remainder by zero.",
+          "kind": "runtime",
+          "pc": 6,
+          "offset": 45,
+          "line": 3,
+          "column": 10
+        }
+      },
+      "wasm": {
+        "values": [
+          0
+        ],
+        "initialized": [
+          true
+        ],
+        "output": [
+          {
+            "type": "i32",
+            "value": 41
+          }
+        ],
+        "steps": 7,
+        "error": {
+          "message": "Integer division or remainder by zero.",
+          "kind": "runtime",
+          "pc": 6,
+          "offset": 45,
+          "line": 3,
+          "column": 10
+        }
+      }
+    },
+    {
+      "example": "fault",
+      "source_sha256": "e7cdee081d25f2349a44f416184679d5172a814bb8bfedef53a3432fa429cc4c",
+      "optimize": true,
+      "ir_instructions": 10,
+      "original_instructions": 10,
+      "folds": 0,
+      "wasm_bytes": 398,
+      "wasm_sha256": "65104a22ebe31e66151a6abbe774f04a859442aa307046d3fcce65c9b82ad070",
+      "module_imports": [
+        {
+          "module": "host",
+          "name": "tick",
+          "kind": "function"
+        },
+        {
+          "module": "host",
+          "name": "print",
+          "kind": "function"
+        }
+      ],
+      "equal": true,
+      "vm": {
+        "values": [
+          0
+        ],
+        "initialized": [
+          true
+        ],
+        "output": [
+          {
+            "type": "i32",
+            "value": 41
+          }
+        ],
+        "steps": 7,
+        "error": {
+          "message": "Integer division or remainder by zero.",
+          "kind": "runtime",
+          "pc": 6,
+          "offset": 45,
+          "line": 3,
+          "column": 10
+        }
+      },
+      "wasm": {
+        "values": [
+          0
+        ],
+        "initialized": [
+          true
+        ],
+        "output": [
+          {
+            "type": "i32",
+            "value": 41
+          }
+        ],
+        "steps": 7,
+        "error": {
+          "message": "Integer division or remainder by zero.",
+          "kind": "runtime",
+          "pc": 6,
+          "offset": 45,
+          "line": 3,
+          "column": 10
+        }
+      }
+    },
+    {
+      "example": "fuel",
+      "source_sha256": "a05ac4944aea424376b3785855be2365e0f8139214c780a6aa87608f360f3db6",
+      "optimize": false,
+      "ir_instructions": 11,
+      "original_instructions": 11,
+      "folds": 0,
+      "wasm_bytes": 386,
+      "wasm_sha256": "a027f5355ca61647c47f3fa2cc1ef36b8bbaec7fe2aba6a90359fc533f8f8a7a",
+      "module_imports": [
+        {
+          "module": "host",
+          "name": "tick",
+          "kind": "function"
+        },
+        {
+          "module": "host",
+          "name": "print",
+          "kind": "function"
+        }
+      ],
+      "equal": true,
+      "vm": {
+        "values": [
+          7
+        ],
+        "initialized": [
+          true
+        ],
+        "output": [],
+        "steps": 50,
+        "error": {
+          "message": "Execution fuel exhausted.",
+          "kind": "fuel",
+          "pc": 8,
+          "offset": 22,
+          "line": 2,
+          "column": 1
+        }
+      },
+      "wasm": {
+        "values": [
+          7
+        ],
+        "initialized": [
+          true
+        ],
+        "output": [],
+        "steps": 50,
+        "error": {
+          "message": "Execution fuel exhausted.",
+          "kind": "fuel",
+          "pc": 8,
+          "offset": 22,
+          "line": 2,
+          "column": 1
+        }
+      }
+    },
+    {
+      "example": "fuel",
+      "source_sha256": "a05ac4944aea424376b3785855be2365e0f8139214c780a6aa87608f360f3db6",
+      "optimize": true,
+      "ir_instructions": 11,
+      "original_instructions": 11,
+      "folds": 0,
+      "wasm_bytes": 386,
+      "wasm_sha256": "a027f5355ca61647c47f3fa2cc1ef36b8bbaec7fe2aba6a90359fc533f8f8a7a",
+      "module_imports": [
+        {
+          "module": "host",
+          "name": "tick",
+          "kind": "function"
+        },
+        {
+          "module": "host",
+          "name": "print",
+          "kind": "function"
+        }
+      ],
+      "equal": true,
+      "vm": {
+        "values": [
+          7
+        ],
+        "initialized": [
+          true
+        ],
+        "output": [],
+        "steps": 50,
+        "error": {
+          "message": "Execution fuel exhausted.",
+          "kind": "fuel",
+          "pc": 8,
+          "offset": 22,
+          "line": 2,
+          "column": 1
+        }
+      },
+      "wasm": {
+        "values": [
+          7
+        ],
+        "initialized": [
+          true
+        ],
+        "output": [],
+        "steps": 50,
+        "error": {
+          "message": "Execution fuel exhausted.",
+          "kind": "fuel",
+          "pc": 8,
+          "offset": 22,
+          "line": 2,
+          "column": 1
+        }
+      }
+    }
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.ttf -text
+*.wasm -text
+*.jpg -text
+*.png -text
+assets/fonts/*-OFL.txt -text -whitespace
