@@ -1,5 +1,5 @@
 {
-  "executed_at_utc": "2026-11-29T18:57:56.110676+00:00",
+  "executed_at_utc": "2026-11-29T20:01:30.044606+00:00",
   "platform": "Windows",
   "python": "3.13.17",
   "commands": [
@@ -10,7 +10,7 @@
       ],
       "exit_code": 0,
       "log": "docs/evidence/node-tests.log",
-      "sha256": "ad7b1787e9f716858a6d05b27bfc35fe72a76a2539b821008c6e871670697f2e"
+      "sha256": "906739cef590256423b3a8c5c3a689d2d215b2811d07e9feb4f6dbe604c6951f"
     },
     {
       "command": [
@@ -33,7 +33,7 @@
       ],
       "exit_code": 0,
       "log": "docs/evidence/http-tests.log",
-      "sha256": "5ae68a69e0173816bb035bdaaf316246d9ffeaf228a789a18e1f54814d238cf5"
+      "sha256": "1ed6c6da58dea9070b80fe2948f200f8f8610be30b6c96445cc691e90adfde56"
     },
     {
       "command": [
@@ -47,7 +47,7 @@
   ],
   "source_sha256": {
     ".github/workflows/test.yml": "0a76d7157a68755525d1cf9c908d631a5254364be24978113e64f0ccf4acbcd4",
-    "app.js": "ffefcca1e72c84e134ddbf52f95129812d02aa98df7ee745a3f6c239038cb25c",
+    "app.js": "c53a0cc08d1cbcc61dea62133e7b7182bec45c0c276fd50eddbba52eb0059566",
     "assets/fonts/sources.json": "63643c6e030efa0642377cd250681b2144f54b6f74df2fecda3f077efdba8e9e",
     "core.js": "d4abdb8edfb22ccc8adaade1368e52a3904486e762557a8f2833a1241be0df73",
     "examples.js": "2728f753c067997de524717236f5676e433a02b00f9189398abb1a647033429d",
@@ -56,14 +56,14 @@
     "language.js": "ab208e1c4dd074d8a4abacd1416681ce09f217619c43a3c500914a621cdf0d35",
     "legacy-app.js": "63deda58a7805bb7cf760bed02c4f71f4e4670044f74b0b0f3ab9bddd5b7f703",
     "legacy-index.html": "11f37ed9dea060177c5134a0da48f50c3276e08d1fec5fc4d96a1d5bf9b062ae",
-    "legacy-style.css": "8c27731ae2fa751db1a16b7d7d1d4fc61e48006372cee0ae96a8a80a260a1653",
+    "legacy-style.css": "57868876b2e131a80b3c647781a3a4e3f05d0b75ab4d3874be8e83272b1d405b",
     "machine.js": "f37019ec1fe0528d6dc70911eb707b9234040fb6df375ce911e3afb82430d933",
     "package.json": "347ce53601ec1e4e0075431e6f9b787f428e82f653b5402b6041e5a84ce65456",
     "run.py": "38896906817770067d60ec65975a4c4fa5ada502dd4346d08e2eaf6cbd38ed93",
     "scripts/check.mjs": "65bcb90ec1af85e66ebe74fdde5a51900621d36131095e3ca3a2602632e25b0c",
     "scripts/evidence.mjs": "a26ee0863008eed465ed6063e078460b7d4876585a3aff60ce1b0c7767d3259d",
     "scripts/validate.py": "565bb78af1a2f205e2d26e7ff5071d6625b4b0158bf449f5492fd1dcd8726ae0",
-    "style.css": "6be55f72b4a974cab302ef28c42b88cd02432ad9e153aab51abb8ac71fea66cc",
+    "style.css": "48a4bafbd87bce0883ce462ce8993638cee1dc04d59d4a93d883c542dcbadafa",
     "tests/core.test.js": "c73e009adc4e0b5700d9709e143367fb30abbda49fdf6bb48ac2a04fae78c004",
     "tests/test_server.py": "3a13dad471c9a3f153b455f6965ae480933433f2893daac19df29cb43795b792",
     "tests/typed.test.js": "2c151b6f280ac4f5c45ec434ccac9bab0bb4e3972467c30218df2aa29a274824",

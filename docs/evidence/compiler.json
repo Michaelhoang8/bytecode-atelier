@@ -1,6 +1,6 @@
 {
   "format": "atelier/compiler-evidence-v2",
-  "generated_at_utc": "2026-11-29T18:57:56.080Z",
+  "generated_at_utc": "2026-11-29T20:01:30.011Z",
   "node": "v24.20.0",
   "runtime": "Actual WebAssembly.validate, WebAssembly.Module, WebAssembly.instantiate and exported run execution in Node",
   "fixtures": "Original controlled programs, not external workloads or production compiler benchmarks",

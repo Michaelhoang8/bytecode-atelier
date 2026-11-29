@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-11-29T18:58:42.268032+00:00",
+  "recorded_at_utc": "2026-11-29T20:26:45.905431+00:00",
   "capture_method": "Actual running local browser controlled with CUA by the root reviewer. Images are uncomposited JPEG captures, not mockups.",
   "origin": "http://127.0.0.1:8895/",
   "requested_viewports": {
@@ -14,72 +14,69 @@
   },
   "dimension_note": "Image dimensions reflect the captured browser content area; the mobile document is375px wide after its scrollbar.",
   "captured_source_sha256": {
-    "index.html": "e971215d6298b8497cf2ae32b3ae97256dab13240780eaea0f3ab1a845bd3469",
-    "app.js": "ffefcca1e72c84e134ddbf52f95129812d02aa98df7ee745a3f6c239038cb25c",
-    "style.css": "6be55f72b4a974cab302ef28c42b88cd02432ad9e153aab51abb8ac71fea66cc",
+    "index.html": "ffc8ffc48765eb2460d35f98a81b79c0f3ae60d611c1edb9696f19130e065cd6",
+    "app.js": "c53a0cc08d1cbcc61dea62133e7b7182bec45c0c276fd50eddbba52eb0059566",
+    "style.css": "48a4bafbd87bce0883ce462ce8993638cee1dc04d59d4a93d883c542dcbadafa",
     "language.js": "ab208e1c4dd074d8a4abacd1416681ce09f217619c43a3c500914a621cdf0d35",
     "machine.js": "f37019ec1fe0528d6dc70911eb707b9234040fb6df375ce911e3afb82430d933",
     "wasm.js": "fd1d002c6466ec795959939f158cfc76365e9cf2e7e348af401a84dfabef0ec9",
     "execution-worker.js": "a34ebe356fcd7643d8b519cb2ce4c1fd36cdd779c74ed1b0a84664d98506bec5",
     "examples.js": "2728f753c067997de524717236f5676e433a02b00f9189398abb1a647033429d"
   },
-  "post_capture_changes": [
-    "index.html heading Backend agreement changed to Last full execution to distinguish a retained comparison from stepped interpreter state.",
-    "index.html helper Values written by the last instruction changed to Values changed by the last instruction; no execution behavior changed."
-  ],
+  "post_capture_changes": [],
   "images": [
     {
       "file": "docs/screenshots/workbench.jpg",
-      "sha256": "b7c24aad8ed9fb210aa2b160bdf86ea30cd019491d262d5a931b9209a200d515",
-      "bytes": 99000,
+      "sha256": "7281b280187a782a2d5e4165360f802754d172dc0884201a752835d8a18667cf",
+      "bytes": 106023,
       "width": 1425,
       "height": 990,
-      "captured_file_mtime_utc": "2026-11-29T18:55:10.995202+00:00",
+      "captured_file_mtime_utc": "2026-11-29T20:25:15.057731+00:00",
       "workflow": "Compile built-in even-sum, then Run both backends: 226 steps, outputs 30 and true, 934-byte actual Wasm; internal IR scroll retains the workspace."
     },
     {
       "file": "docs/screenshots/debugger.jpg",
-      "sha256": "e8f5b8855f85bd5f7f235c40d4c682fe468026c60a7579c612fddabe9869d4f9",
-      "bytes": 98549,
+      "sha256": "5c06ccc37f6aaac9de80ee65922a647d28727c82d5a8075752a3ad35c36ed47e",
+      "bytes": 105479,
       "width": 1425,
       "height": 990,
-      "captured_file_mtime_utc": "2026-11-29T18:55:11.374990+00:00",
+      "captured_file_mtime_utc": "2026-11-29T20:25:15.435578+00:00",
       "workflow": "After the complete comparison, Back restores interpreter step225 and only output30. The comparison strip retains the prior full run; Step was separately observed restoring226 and both outputs."
     },
     {
       "file": "docs/screenshots/wasm.jpg",
-      "sha256": "49affb40b319772f5579e32a8e062f84fff826aac37e862ce640fba369dc7f12",
-      "bytes": 93903,
+      "sha256": "87442a77d400c1d44fc8fc6ace4b7adbe651fe12722c0cb67b101dc68b77731d",
+      "bytes": 98872,
       "width": 1425,
       "height": 990,
-      "captured_file_mtime_utc": "2026-11-29T18:55:28.140080+00:00",
+      "captured_file_mtime_utc": "2026-11-29T20:25:16.391985+00:00",
       "workflow": "Switch the compiled example to Wasm bytes; inspect actual byte ranges and download the emitted module."
     },
     {
       "file": "docs/screenshots/control-flow.jpg",
-      "sha256": "092bd2c5b8b6af18598325b2af6d0acc2ef0bd443b3dd97fb102bdb7dd46c59c",
-      "bytes": 92588,
+      "sha256": "b23295b3ad8075bd305257359aa14793a1dbaa2657cc78c4a09ee22e4394cfc2",
+      "bytes": 98001,
       "width": 1425,
       "height": 990,
-      "captured_file_mtime_utc": "2026-11-29T18:55:21.602781+00:00",
+      "captured_file_mtime_utc": "2026-11-29T20:25:16.060087+00:00",
       "workflow": "Switch to Control flow and inspect basic blocks/edges derived from current typed IR."
     },
     {
       "file": "docs/screenshots/diagnostic.jpg",
-      "sha256": "547e11f5d7acb85e6c5288aa7b59996ad7a43c9f8eb4afa23c97ce32ab8aa882",
-      "bytes": 85269,
+      "sha256": "2b92d9d04911309ebfcdd60c63dd76eca95faa915cdd6a27083f2bd3746cf282",
+      "bytes": 107237,
       "width": 1425,
       "height": 990,
-      "captured_file_mtime_utc": "2026-11-29T18:55:50.426482+00:00",
+      "captured_file_mtime_utc": "2026-11-29T20:25:46.665557+00:00",
       "workflow": "Load runtime-fault example, compile and run both: output41 retained, seven steps, matching zero-divisor trap at line3 column10."
     },
     {
       "file": "docs/screenshots/mobile.jpg",
-      "sha256": "a55fb2457287d8a7cb22ef0f873e5ca9142c71d8a76d4208ea21cf9226cfe266",
-      "bytes": 32311,
+      "sha256": "f38386bde63d005cf73991267a7eee4baa38514b3eb9cf4bc5c15838dba4586a",
+      "bytes": 34057,
       "width": 375,
       "height": 812,
-      "captured_file_mtime_utc": "2026-11-29T18:56:01.449034+00:00",
+      "captured_file_mtime_utc": "2026-11-29T20:25:53.245955+00:00",
       "workflow": "Run even-sum at the 390x844 mobile viewport; responsive stacked editor and source scrolling, no fabricated screenshot layout."
     }
   ],
@@ -100,5 +97,19 @@
     "Desktop bounded internal scrolling",
     "Mobile stacked source editor"
   ],
-  "limits": "No automated browser CI, performance benchmark, arbitrary browser coverage or browser cancellation-race execution is claimed. Module/VM failure contracts additionally have executed Node tests."
+  "limits": "No automated browser CI, performance benchmark, arbitrary browser coverage or browser cancellation-race execution is claimed. Module/VM failure contracts additionally have executed Node tests.",
+  "visual_revision": {
+    "date": "2026-11-29",
+    "theme": "Dark blue source/IR, dark green machine state; locally bundled IBM Plex Sans/Mono",
+    "checks": [
+      "All six screenshots recaptured from actual running app",
+      "Even-sum VM/native Wasm agree: 226 instructions, outputs30/true",
+      "Back then Step restore debugger output",
+      "Runtime-fault example retains41 and matches source-mapped zero-divisor trap after7 instructions",
+      "Control-flow and actual module-byte views inspected",
+      "Mobile390x844/doc375 without overflow; loaded Plex typography",
+      "No browser warning or error logs"
+    ],
+    "retained_downloads": "Earlier same-day module/report downloads remain valid because compiler and execution engines are unchanged."
+  }
 }

@@ -1,5 +1,7 @@
 # Bytecode Atelier
 
+A dark editor workbench with locally bundled IBM Plex Sans and IBM Plex Mono.
+
 A typed-language compiler workbench with a reversible IR debugger and an actual WebAssembly backend. Edit source, follow control flow, inspect emitted bytes, and compare the two executions.
 
 ![Running typed compiler workbench](docs/screenshots/workbench.jpg)
@@ -16,12 +18,12 @@ The initial example compiles a typed loop that sums even integers. Choose **Run 
 
 ## In practice
 
-| Reversible execution | Actual emitted module |
-| --- | --- |
+| Reversible execution                                                                              | Actual emitted module                                                        |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | ![Debugger showing typed variables and source-mapped instructions](docs/screenshots/debugger.jpg) | ![Wasm byte inspector with actual module offsets](docs/screenshots/wasm.jpg) |
 
-| Control flow | Native trap comparison |
-| --- | --- |
+| Control flow                                                                                | Native trap comparison                                                          |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | ![Graph derived from compiled basic blocks and branches](docs/screenshots/control-flow.jpg) | ![Matching interpreter and Wasm runtime fault](docs/screenshots/diagnostic.jpg) |
 
 [Mobile workbench](docs/screenshots/mobile.jpg). These are captures of the running app; [capture provenance](docs/evidence/screenshots.json) records the workflows and image hashes.

@@ -469,7 +469,7 @@ function renderGraph() {
         svgNode('path', {
           d: path,
           fill: 'none',
-          stroke: backwards ? '#294cf2' : '#a5b2b8',
+          stroke: backwards ? '#8ba8ff' : '#647c94',
           'stroke-width': 1.5,
         }),
       );
@@ -489,17 +489,17 @@ function renderGraph() {
         width: 240,
         height: 58,
         rx: 2,
-        fill: '#f7f9fe',
-        stroke: '#c0cbe6',
+        fill: '#182b42',
+        stroke: '#516b91',
       }),
       svgNode(
         'text',
-        { x: 76, y: 42 + index * 104, fill: '#294cf2' },
+        { x: 76, y: 42 + index * 104, fill: '#8ba8ff' },
         `B${index} / ${block.start}–${block.end}`,
       ),
       svgNode(
         'text',
-        { x: 76, y: 61 + index * 104, fill: '#68757c' },
+        { x: 76, y: 61 + index * 104, fill: '#bdcde0' },
         `${block.end - block.start + 1} instructions / ${program.code[block.end].op}`,
       ),
     );
