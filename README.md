@@ -77,6 +77,4 @@ The Python server test checks real HTTP asset routing, binary font access, HEAD,
 
 ## Job reference
 
-The rebuild is informed by Intel's [Compiler Engineer for AI Tile-based DSL, Toronto](https://intel.wd1.myworkdayjobs.com/External/job/Canada-Toronto/Compiler-Engineer-for-AI-Tile-based-DSL_JR0288443), posted 4 November 2026 and verified through the official Workday API on 29 November. Its compiler-pipeline, backend and regression responsibilities motivate executable lowering and differential correctness checks. The posting asks for C/C++ and LLVM/MLIR; this JavaScript/WebAssembly project demonstrates adjacent compiler concepts and does not claim that stack or employer affiliation. [Verification record and mapping](docs/job-source.json).
-
-[Architecture](docs/ARCHITECTURE.md) · [Interview guide](docs/INTERVIEW.md) · [Asset provenance](docs/PROVENANCE.md) · [MIT license](LICENSE)
+[Architecture](docs/ARCHITECTURE.md) · [Asset provenance](docs/PROVENANCE.md) · [MIT license](LICENSE)

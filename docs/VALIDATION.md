@@ -26,4 +26,4 @@ The actual browser run of the even-sum example executed 226 IR instructions in e
 
 ## Limits
 
-No performance speedup is claimed. The Wasm PC-dispatch backend is deliberately simple. Differential agreement shares a front end/IR and can share a lowering defect; independent arithmetic and control-flow oracles reduce that risk but are not a formal proof. The source map is custom JSON, and interactive stepping is the interpreter rather than a native Wasm debugger. This project does not implement Intel's DSL, LLVM, MLIR, SIMD or a production compiler service.
+No performance speedup is claimed. The Wasm PC-dispatch backend is deliberately simple. Differential agreement shares a front end/IR and can share a lowering defect; independent arithmetic and control-flow oracles reduce that risk but are not a formal proof. The source map is custom JSON, and interactive stepping is the interpreter rather than a native Wasm debugger.
