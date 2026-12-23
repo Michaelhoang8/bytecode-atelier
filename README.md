@@ -75,6 +75,6 @@ Node 22+ is needed only for verification. The suite has **23 Node tests**: 11 pr
 
 The Python server test checks real HTTP asset routing, binary font access, HEAD, CSP, loopback Host validation and repository-file refusal. CI runs Node 22/24 on Ubuntu 24.04 and Node 24 on Windows, executes the actual Wasm comparisons offline, and retains the generated module/report artifacts. [Validation details](docs/VALIDATION.md).
 
-## Job reference
+## Documentation
 
 [Architecture](docs/ARCHITECTURE.md) · [Asset provenance](docs/PROVENANCE.md) · [MIT license](LICENSE)
