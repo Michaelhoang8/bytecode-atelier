@@ -1,6 +1,6 @@
 {
   "recorded_at_utc": "2026-11-29T20:26:45.905431+00:00",
-  "capture_method": "Actual running local browser controlled with CUA by the root reviewer. Images are uncomposited JPEG captures, not mockups.",
+  "capture_method": "Actual running app reviewed in a local browser. Images are uncomposited JPEG captures, not mockups.",
   "origin": "http://127.0.0.1:8895/",
   "requested_viewports": {
     "desktop": [
