@@ -1,31 +1,214 @@
-✔ precedence, left associativity, unary signs and parentheses (2.5052ms)
-✔ declarations, reassignment and prototype-like identifiers are ordinary variables (0.4114ms)
-✔ lexical locations preserve comments and CRLF (0.1521ms)
-✔ semantic diagnostics reject forward references, duplicate declarations and unknown assignments (0.5526ms)
-✔ constant folding reduces instructions without propagating mutable variables (0.2402ms)
-✔ constant runtime faults remain at execution and preserve prior output (0.4609ms)
-✔ step, back and reset restore the complete debugger state (0.2909ms)
-✔ back can recover the state before a failing instruction (0.218ms)
-✔ bounded arithmetic and syntax avoid nonfinite values and host stack overflows (1.0708ms)
-✔ empty programs halt cleanly and unsupported bytecode is rejected (0.2155ms)
-✔ optimized and unoptimized execution agree across deterministic expression cases (17.4172ms)
-✔ typed loops, branches and lexical shadowing execute as native Wasm (7.3422ms)
-✔ signed integer wrap, division, remainder and native trap parity (4.4512ms)
-✔ short-circuit boolean paths do not execute hidden arithmetic faults (1.9244ms)
-✔ static type and block checks apply even to unexecuted branches (0.7391ms)
-✔ IR fuel matches before effects, and Back restores fuel, values and output (1.2352ms)
-✔ literal folding reduces code without erasing runtime faults or mutating input AST (2.1011ms)
-✔ source spans preserve CRLF and Wasm byte ranges map to each IR operation (0.2754ms)
-✔ signed/unsigned LEB encodings and structural IR contracts reject corruption (0.4354ms)
-✔ 250 fixed-seed arithmetic programs match independent BigInt and both backends (207.9922ms)
-✔ 80 bounded control-flow programs match independent closed-form sums (45.9999ms)
-✔ empty programs execute and bounded syntax fails diagnostically (2.2381ms)
-✔ Wasm execution owns program metadata before asynchronous instantiation (0.9212ms)
-ℹ tests 23
-ℹ suites 0
-ℹ pass 23
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 366.3406
+TAP version 13
+# Subtest: precedence, left associativity, unary signs and parentheses
+ok 1 - precedence, left associativity, unary signs and parentheses
+  ---
+  duration_ms: 2.940042
+  type: 'test'
+  ...
+# Subtest: declarations, reassignment and prototype-like identifiers are ordinary variables
+ok 2 - declarations, reassignment and prototype-like identifiers are ordinary variables
+  ---
+  duration_ms: 0.414115
+  type: 'test'
+  ...
+# Subtest: lexical locations preserve comments and CRLF
+ok 3 - lexical locations preserve comments and CRLF
+  ---
+  duration_ms: 0.078617
+  type: 'test'
+  ...
+# Subtest: semantic diagnostics reject forward references, duplicate declarations and unknown assignments
+ok 4 - semantic diagnostics reject forward references, duplicate declarations and unknown assignments
+  ---
+  duration_ms: 0.404953
+  type: 'test'
+  ...
+# Subtest: constant folding reduces instructions without propagating mutable variables
+ok 5 - constant folding reduces instructions without propagating mutable variables
+  ---
+  duration_ms: 0.266759
+  type: 'test'
+  ...
+# Subtest: constant runtime faults remain at execution and preserve prior output
+ok 6 - constant runtime faults remain at execution and preserve prior output
+  ---
+  duration_ms: 0.320986
+  type: 'test'
+  ...
+# Subtest: step, back and reset restore the complete debugger state
+ok 7 - step, back and reset restore the complete debugger state
+  ---
+  duration_ms: 0.187388
+  type: 'test'
+  ...
+# Subtest: back can recover the state before a failing instruction
+ok 8 - back can recover the state before a failing instruction
+  ---
+  duration_ms: 0.217915
+  type: 'test'
+  ...
+# Subtest: bounded arithmetic and syntax avoid nonfinite values and host stack overflows
+ok 9 - bounded arithmetic and syntax avoid nonfinite values and host stack overflows
+  ---
+  duration_ms: 1.306013
+  type: 'test'
+  ...
+# Subtest: empty programs halt cleanly and unsupported bytecode is rejected
+ok 10 - empty programs halt cleanly and unsupported bytecode is rejected
+  ---
+  duration_ms: 0.30474
+  type: 'test'
+  ...
+# Subtest: optimized and unoptimized execution agree across deterministic expression cases
+ok 11 - optimized and unoptimized execution agree across deterministic expression cases
+  ---
+  duration_ms: 31.491222
+  type: 'test'
+  ...
+# Subtest: Stripes: going back over every stitch gives the same yarn
+ok 12 - Stripes: going back over every stitch gives the same yarn
+  ---
+  duration_ms: 27.31087
+  type: 'test'
+  ...
+# Subtest: Checks: going back over every stitch gives the same yarn
+ok 13 - Checks: going back over every stitch gives the same yarn
+  ---
+  duration_ms: 25.838488
+  type: 'test'
+  ...
+# Subtest: Zigzag: going back over every stitch gives the same yarn
+ok 14 - Zigzag: going back over every stitch gives the same yarn
+  ---
+  duration_ms: 26.332791
+  type: 'test'
+  ...
+# Subtest: Diamonds: going back over every stitch gives the same yarn
+ok 15 - Diamonds: going back over every stitch gives the same yarn
+  ---
+  duration_ms: 35.171355
+  type: 'test'
+  ...
+# Subtest: Tartan: going back over every stitch gives the same yarn
+ok 16 - Tartan: going back over every stitch gives the same yarn
+  ---
+  duration_ms: 31.31294
+  type: 'test'
+  ...
+# Subtest: Heart: going back over every stitch gives the same yarn
+ok 17 - Heart: going back over every stitch gives the same yarn
+  ---
+  duration_ms: 38.651453
+  type: 'test'
+  ...
+# Subtest: Triangles: going back over every stitch gives the same yarn
+ok 18 - Triangles: going back over every stitch gives the same yarn
+  ---
+  duration_ms: 55.708646
+  type: 'test'
+  ...
+# Subtest: Ripples: going back over every stitch gives the same yarn
+ok 19 - Ripples: going back over every stitch gives the same yarn
+  ---
+  duration_ms: 12.756445
+  type: 'test'
+  ...
+# Subtest: ripples match the plain sum
+ok 20 - ripples match the plain sum
+  ---
+  duration_ms: 2.864985
+  type: 'test'
+  ...
+# Subtest: mistakes are explained and pointed at
+ok 21 - mistakes are explained and pointed at
+  ---
+  duration_ms: 37.323876
+  type: 'test'
+  ...
+# Subtest: the page in the repo is the one these files make
+ok 22 - the page in the repo is the one these files make
+  ---
+  duration_ms: 2.040603
+  type: 'test'
+  ...
+# Subtest: typed loops, branches and lexical shadowing execute as native Wasm
+ok 23 - typed loops, branches and lexical shadowing execute as native Wasm
+  ---
+  duration_ms: 11.177024
+  type: 'test'
+  ...
+# Subtest: signed integer wrap, division, remainder and native trap parity
+ok 24 - signed integer wrap, division, remainder and native trap parity
+  ---
+  duration_ms: 7.092869
+  type: 'test'
+  ...
+# Subtest: short-circuit boolean paths do not execute hidden arithmetic faults
+ok 25 - short-circuit boolean paths do not execute hidden arithmetic faults
+  ---
+  duration_ms: 2.81446
+  type: 'test'
+  ...
+# Subtest: static type and block checks apply even to unexecuted branches
+ok 26 - static type and block checks apply even to unexecuted branches
+  ---
+  duration_ms: 0.598817
+  type: 'test'
+  ...
+# Subtest: IR fuel matches before effects, and Back restores fuel, values and output
+ok 27 - IR fuel matches before effects, and Back restores fuel, values and output
+  ---
+  duration_ms: 1.328153
+  type: 'test'
+  ...
+# Subtest: literal folding reduces code without erasing runtime faults or mutating input AST
+ok 28 - literal folding reduces code without erasing runtime faults or mutating input AST
+  ---
+  duration_ms: 3.993116
+  type: 'test'
+  ...
+# Subtest: source spans preserve CRLF and Wasm byte ranges map to each IR operation
+ok 29 - source spans preserve CRLF and Wasm byte ranges map to each IR operation
+  ---
+  duration_ms: 0.355975
+  type: 'test'
+  ...
+# Subtest: signed/unsigned LEB encodings and structural IR contracts reject corruption
+ok 30 - signed/unsigned LEB encodings and structural IR contracts reject corruption
+  ---
+  duration_ms: 0.403209
+  type: 'test'
+  ...
+# Subtest: 250 fixed-seed arithmetic programs match independent BigInt and both backends
+ok 31 - 250 fixed-seed arithmetic programs match independent BigInt and both backends
+  ---
+  duration_ms: 405.454492
+  type: 'test'
+  ...
+# Subtest: 80 bounded control-flow programs match independent closed-form sums
+ok 32 - 80 bounded control-flow programs match independent closed-form sums
+  ---
+  duration_ms: 74.1843
+  type: 'test'
+  ...
+# Subtest: empty programs execute and bounded syntax fails diagnostically
+ok 33 - empty programs execute and bounded syntax fails diagnostically
+  ---
+  duration_ms: 2.466875
+  type: 'test'
+  ...
+# Subtest: Wasm execution owns program metadata before asynchronous instantiation
+ok 34 - Wasm execution owns program metadata before asynchronous instantiation
+  ---
+  duration_ms: 6.328192
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1012.539384

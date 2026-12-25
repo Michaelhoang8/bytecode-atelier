@@ -18,7 +18,7 @@ class StaticServerTests(unittest.TestCase):
                 ("/language.js", 200),
                 ("/wasm.js", 200),
                 ("/execution-worker.js", 200),
-                ("/assets/fonts/editor.ttf", 200),
+                ("/assets/fonts/Karla.woff2", 200),
                 ("/.git/config", 404),
                 ("/../run.py", 404),
             ]:

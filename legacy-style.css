@@ -1,24 +1,24 @@
 @font-face {
-  font-family: PlexSans;
-  src: url('/assets/fonts/interface.ttf') format('truetype');
-  font-weight: 100 700;
+  font-family: Gluten;
+  src: url('/assets/fonts/Gluten.woff2') format('woff2');
+  font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
-  font-family: PlexMono;
-  src: url('/assets/fonts/editor.ttf') format('truetype');
-  font-weight: 400;
+  font-family: Karla;
+  src: url('/assets/fonts/Karla.woff2') format('woff2');
+  font-weight: 200 800;
   font-display: swap;
 }
 :root {
   font:
-    13px/1.5 PlexSans,
+    13px/1.5 Karla,
     sans-serif;
-  color: #cfdbeb;
-  background: #111a28;
-  --line: #34475f;
-  --blue: #a6bdff;
-  --muted: #a7bad2;
+  color: #3a1231;
+  background: #ffffff;
+  --line: #3a1231;
+  --blue: #7a2563;
+  --muted: #7a2563;
 }
 * {
   box-sizing: border-box;
@@ -55,28 +55,28 @@ textarea {
   color: inherit;
 }
 button {
-  background: #172435;
-  border: 1px solid #3c5472;
+  background: #ffffff;
+  border: 1px solid #3a1231;
   border-radius: 4px;
   padding: 7px 12px;
-  font-size: 11px;
+  font-size: 15px;
   cursor: pointer;
   transition: background 0.15s;
 }
 button:hover:not(:disabled) {
-  background: #243b5a;
+  background: #f3dcec;
 }
 button:disabled {
   opacity: 0.35;
   cursor: default;
 }
 .primary {
-  background: #355a9f;
-  border-color: #355a9f;
+  background: #3a1231;
+  border-color: #3a1231;
   color: white;
 }
 .primary:hover:not(:disabled) {
-  background: #496fba;
+  background: #7a2563;
 }
 button:focus-visible,
 input:focus-visible,
@@ -85,7 +85,7 @@ textarea:focus-visible,
 summary:focus-visible,
 .file:focus-within,
 .code-scroll:focus-visible {
-  outline: 2px solid #7b9bdb;
+  outline: 2px solid #7a2563;
   outline-offset: 3px;
 }
 header {
@@ -94,13 +94,13 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #172435;
+  background: #ffffff;
   border-bottom: 1px solid var(--line);
 }
 h1 {
   font-size: 18px;
   font-weight: 500;
-  letter-spacing: -0.4px;
+  letter-spacing: 0;
   margin: 0;
 }
 nav {
@@ -108,10 +108,10 @@ nav {
   gap: 10px;
 }
 nav button {
-  font-size: 10px;
+  font-size: 15px;
   border: 0;
   background: none;
-  color: #adc2de;
+  color: #7a2563;
 }
 .debug-toolbar {
   padding: 14px 28px;
@@ -119,31 +119,31 @@ nav button {
   gap: 22px;
   align-items: center;
   border-bottom: 1px solid var(--line);
-  background: #1a2a40;
+  background: #f3dcec;
 }
 .example-label {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 10px;
-  color: #a9bbd2;
+  font-size: 15px;
+  color: #7a2563;
 }
 select {
-  border: 1px solid #405778;
+  border: 1px solid #3a1231;
   border-radius: 4px;
-  background: #172435;
-  font-size: 11px;
+  background: #ffffff;
+  font-size: 15px;
   padding: 7px 10px;
 }
 .check {
   display: flex;
   gap: 7px;
   align-items: center;
-  font-size: 10px;
-  color: #b5c8e1;
+  font-size: 15px;
+  color: #7a2563;
 }
 .check input {
-  accent-color: #718dc1;
+  accent-color: #7a2563;
 }
 .execution {
   margin-left: auto;
@@ -160,7 +160,7 @@ main {
 .pane {
   min-width: 0;
   min-height: 0;
-  background: #172435;
+  background: #ffffff;
   display: flex;
   flex-direction: column;
 }
@@ -171,39 +171,39 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #34465e;
+  border-bottom: 1px solid #3a1231;
   padding: 15px 20px;
   gap: 15px;
-  background: #19283c;
+  background: #f3dcec;
   height: 49px;
   flex-shrink: 0;
 }
 h2 {
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 500;
   margin: 0;
-  color: #b1c4df;
+  color: #7a2563;
 }
 .pane-heading > span {
   font:
-    9px PlexMono,
+    9px ui-monospace,
     monospace;
-  color: #b1c2db;
+  color: #7a2563;
 }
 .editor {
   display: flex;
   flex: 1;
   min-height: 0;
-  background: #172435;
+  background: #ffffff;
   padding-top: 12px;
 }
 #line-numbers {
   margin: 0;
   padding: 0 15px 0 18px;
   text-align: right;
-  color: #b8c3d5;
+  color: #6d4562;
   font:
-    12px/1.9 PlexMono,
+    12px/1.9 ui-monospace,
     monospace;
   user-select: none;
   overflow: hidden;
@@ -220,9 +220,9 @@ h2 {
   margin: 0;
   outline-offset: -2px;
   font:
-    12px/1.9 PlexMono,
+    12px/1.9 ui-monospace,
     monospace;
-  color: #b6ccf1;
+  color: #7a2563;
   white-space: pre;
   overflow: auto;
   tab-size: 2;
@@ -230,9 +230,9 @@ h2 {
 #syntax-help {
   margin: 0;
   padding: 12px 18px;
-  font-size: 9px;
-  color: #a0aec4;
-  border-top: 1px solid #354c6a;
+  font-size: 15px;
+  color: #7a2563;
+  border-top: 1px solid #3a1231;
 }
 .code-scroll {
   overflow: auto;
@@ -243,68 +243,68 @@ table {
   border-collapse: collapse;
   width: 100%;
   font:
-    11px PlexMono,
+    11px ui-monospace,
     monospace;
   text-align: left;
   white-space: nowrap;
 }
 th {
   font:
-    9px PlexSans,
+    9px Karla,
     sans-serif;
-  color: #a4b2c7;
+  color: #7a2563;
   position: sticky;
   top: 0;
-  background: #172435;
+  background: #ffffff;
   z-index: 1;
-  border-bottom: 1px solid #334c70;
+  border-bottom: 1px solid #3a1231;
 }
 td,
 th {
   padding: 9px 18px;
 }
 td {
-  color: #b4cae9;
-  border-bottom: 1px solid #31455e;
+  color: #7a2563;
+  border-bottom: 1px solid #3a1231;
 }
 td:first-child {
-  color: #b6c3d7;
-  font-size: 10px;
+  color: #6d4562;
+  font-size: 15px;
 }
 .current {
-  background: #2a456d;
+  background: #3a1231;
 }
 .current td {
-  color: #afc9ff;
+  color: #7a2563;
 }
 .current td:first-child {
-  box-shadow: inset 3px 0 #7c9cd1;
+  box-shadow: inset 3px 0 #7a2563;
 }
 .source-link {
   border: 0;
   background: none;
   padding: 0;
   font:
-    10px PlexMono,
+    10px ui-monospace,
     monospace;
-  color: #a3b5d1;
+  color: #7a2563;
 }
 .state {
-  background: #172b43;
+  background: #f3dcec;
   overflow: auto;
 }
 .state > section {
   padding: 19px;
-  border-bottom: 1px solid #354f70;
+  border-bottom: 1px solid #3a1231;
 }
 .state h2 {
   margin-bottom: 18px;
-  color: #b9d3f7;
+  color: #7a2563;
 }
 .state h2 small {
-  font-size: 8px;
+  font-size: 15px;
   font-weight: 400;
-  color: #a9b8d0;
+  color: #7a2563;
   float: right;
 }
 .stack {
@@ -315,32 +315,32 @@ td:first-child {
 }
 .stack .value {
   font:
-    12px PlexMono,
+    12px ui-monospace,
     monospace;
-  background: #263f60;
-  color: #b7cff2;
-  border: 1px solid #496994;
+  background: #f3dcec;
+  color: #7a2563;
+  border: 1px solid #3a1231;
   border-radius: 4px;
   padding: 7px 10px;
 }
 .muted,
 .empty {
-  font-size: 11px;
-  color: #a4b4cd;
+  font-size: 15px;
+  color: #7a2563;
 }
 dl {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 12px;
   font:
-    11px PlexMono,
+    11px ui-monospace,
     monospace;
   margin: 0;
-  color: #bdd4f3;
+  color: #7a2563;
 }
 dd {
   margin: 0;
-  color: #a8c6f0;
+  color: #7a2563;
   overflow-wrap: anywhere;
 }
 dt {
@@ -348,9 +348,9 @@ dt {
 }
 #output {
   font:
-    13px/1.8 PlexMono,
+    13px/1.8 ui-monospace,
     monospace;
-  color: #bdd7fa;
+  color: #7a2563;
   margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -365,11 +365,11 @@ dt {
   justify-content: space-between;
   padding: 12px;
   border-top: 1px solid var(--line);
-  font-size: 10px;
-  color: #8da4c4;
+  font-size: 15px;
+  color: #7a2563;
 }
 .pagination button {
-  font-size: 10px;
+  font-size: 15px;
 }
 footer {
   display: flex;
@@ -377,35 +377,35 @@ footer {
   justify-content: space-between;
   padding: 13px 28px;
   gap: 20px;
-  color: #8da0bc;
-  font-size: 10px;
+  color: #7a2563;
+  font-size: 15px;
 }
 footer p {
   margin: 0;
 }
 #notice.error {
-  color: #c17e7d;
+  color: #b0103c;
 }
 #metrics {
   font:
-    9px PlexMono,
+    9px ui-monospace,
     monospace;
-  color: #a3b3ca;
+  color: #7a2563;
   text-align: right;
 }
 dialog {
-  background: #1d2c40;
+  background: #f3dcec;
   color: inherit;
-  border: 1px solid #547198;
+  border: 1px solid #3a1231;
   border-radius: 7px;
   width: 950px;
   max-width: calc(100vw - 30px);
   max-height: 88dvh;
   padding: 30px;
-  box-shadow: 0 25px 100px #26395c33;
+  box-shadow: 0 25px 100px #f3dcec33;
 }
 dialog::backdrop {
-  background: #24395633;
+  background: #f3dcec33;
   backdrop-filter: blur(3px);
 }
 dialog .close {
@@ -415,7 +415,7 @@ dialog .close {
   border: 0;
   background: none;
   font-size: 23px;
-  color: #c7daf5;
+  color: #7a2563;
 }
 dialog .section-head {
   display: flex;
@@ -427,31 +427,31 @@ dialog .section-head {
 }
 dialog .section-head h2 {
   font-size: 20px;
-  color: #b2cbed;
+  color: #7a2563;
 }
 dialog summary {
-  font-size: 12px;
+  font-size: 15px;
   cursor: pointer;
-  color: #bad5f7;
+  color: #7a2563;
 }
 dialog details {
-  border-top: 1px solid #455f84;
+  border-top: 1px solid #3a1231;
   padding-top: 20px;
   margin: 20px 0;
 }
 dialog pre {
   font:
-    11px/1.8 PlexMono,
+    11px/1.8 ui-monospace,
     monospace;
-  color: #bfd8fa;
-  background: #1b2c43;
+  color: #7a2563;
+  background: #f3dcec;
   padding: 18px;
   max-height: 450px;
   overflow: auto;
 }
 dialog p {
-  font-size: 11px;
-  color: #879fbe;
+  font-size: 15px;
+  color: #7a2563;
   line-height: 1.9;
 }
 dialog .secondary {
@@ -473,11 +473,11 @@ dialog .secondary > summary {
 }
 .file {
   position: relative;
-  font-size: 11px;
-  border: 1px solid #47658e;
+  font-size: 15px;
+  border: 1px solid #3a1231;
   border-radius: 4px;
   padding: 7px 12px;
-  color: #89a0c2;
+  color: #7a2563;
   cursor: pointer;
 }
 .file input {
@@ -530,7 +530,7 @@ dialog .secondary > summary {
     flex-direction: column;
   }
   h1 {
-    font-size: 19px;
+    font-size: 18px;
   }
   nav {
     gap: 20px;
@@ -547,11 +547,11 @@ dialog .secondary > summary {
   }
   .execution button {
     flex: 1;
-    font-size: 10px;
+    font-size: 15px;
     padding: 7px;
   }
   .check {
-    font-size: 9px;
+    font-size: 15px;
   }
   main {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -583,28 +583,28 @@ dialog .secondary > summary {
     gap: 7px;
   }
   .pane-heading span {
-    font-size: 8px;
+    font-size: 15px;
   }
   #line-numbers {
     padding: 0 8px;
     min-width: 29px;
   }
   #source {
-    font-size: 11px;
+    font-size: 15px;
     line-height: 1.9;
     padding-right: 10px;
   }
   #line-numbers {
-    font-size: 11px;
+    font-size: 15px;
     line-height: 1.9;
   }
   td,
   th {
     padding: 8px;
-    font-size: 10px;
+    font-size: 15px;
   }
   #syntax-help {
-    font-size: 8px;
+    font-size: 15px;
     padding: 10px;
   }
   footer {
@@ -633,5 +633,5 @@ dialog .secondary > summary {
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }

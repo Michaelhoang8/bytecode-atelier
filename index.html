@@ -16,11 +16,11 @@
         ><span>bytecode<br /><strong>atelier</strong></span></a
       >
       <div class="document-title">
-        <span id="file-name">even-sum.atelier</span><span class="language-tag">i32 / bool</span>
+        <span id="file-name">even-sum.atelier</span>
       </div>
       <nav aria-label="Files and reference">
         <button id="examples-open">Examples</button><button id="language-open">Language</button
-        ><button id="save-source">Save source</button
+        ><button id="save-source">Save</button
         ><label class="file-button"
           >Open<input id="import-source" type="file" accept=".atelier,.txt,text/plain"
         /></label>
@@ -28,21 +28,21 @@
     </header>
     <div class="toolbar" aria-label="Compiler and debugger">
       <div class="tool-group">
-        <button id="compile" class="primary">Compile</button
-        ><button id="run">Run both backends</button><button id="cancel" disabled>Stop</button>
+        <button id="compile" class="primary">Compile</button><button id="run">Run it</button
+        ><button id="cancel" disabled>Stop</button>
       </div>
       <div class="tool-group stepping">
         <button id="step">Step</button><button id="back">Back</button
         ><button id="reset">Reset</button>
       </div>
       <div class="compile-options">
-        <label><input id="optimize" type="checkbox" checked /> Fold literals</label
+        <label><input id="optimize" type="checkbox" checked /> Work out sums early</label
         ><label
-          >Fuel
+          >Stop after
           <select id="fuel">
-            <option value="1000">1,000</option>
-            <option value="10000" selected>10,000</option>
-            <option value="50">50</option>
+            <option value="1000">1,000 steps</option>
+            <option value="10000" selected>10,000 steps</option>
+            <option value="50">50 steps</option>
           </select></label
         >
       </div>
@@ -51,8 +51,8 @@
     <main class="workbench">
       <section class="source-pane pane" aria-labelledby="source-heading">
         <header class="pane-header">
-          <h1 id="source-heading">Source</h1>
-          <span id="source-state">Editable / local</span>
+          <h1 id="source-heading">What you wrote</h1>
+          <span id="source-state">Stays on this computer</span>
         </header>
         <div class="editor-wrap">
           <div id="line-numbers" class="line-numbers" aria-hidden="true"></div>
@@ -66,76 +66,73 @@
           ></textarea>
         </div>
         <div class="editor-footer">
-          <span id="cursor-position">Ln 1, Col 1</span
-          ><span>Ctrl / ⌘ Enter: compile &amp; run</span>
+          <span id="cursor-position">Ln 1, Col 1</span><span>Ctrl or ⌘ and Enter runs it</span>
         </div>
         <div id="diagnostic" class="diagnostic" hidden role="alert"></div>
       </section>
       <section class="ir-pane pane" aria-labelledby="ir-heading">
         <header class="pane-header">
-          <h2 id="ir-heading">Intermediate code</h2>
-          <span id="ir-count">0 instructions</span>
+          <h2 id="ir-heading">Steps</h2>
+          <span id="ir-count">0 steps</span>
         </header>
         <nav class="artifact-tabs" aria-label="Compiled artifact">
-          <button data-artifact="ir" aria-pressed="true">IR</button
-          ><button data-artifact="graph" aria-pressed="false">Control flow</button
-          ><button data-artifact="wasm" aria-pressed="false">Wasm bytes</button>
+          <button data-artifact="ir" aria-pressed="true">Steps</button
+          ><button data-artifact="graph" aria-pressed="false">Map</button
+          ><button data-artifact="wasm" aria-pressed="false">Bytes</button>
         </nav>
         <div id="ir-artifact" class="artifact-view">
           <div id="ir-list"></div>
-          <button id="more-ir" class="more" hidden>Show next 120 instructions</button>
+          <button id="more-ir" class="more" hidden>Show next 120 steps</button>
         </div>
         <div id="graph-artifact" class="artifact-view" hidden><div id="graph"></div></div>
         <div id="wasm-artifact" class="artifact-view" hidden>
           <div class="binary-summary">
-            <span id="binary-size">No module</span
+            <span id="binary-size">Nothing yet</span
             ><button id="download-wasm" disabled>Save .wasm</button>
           </div>
-          <p class="artifact-note">
-            Actual module bytes. Select an IR instruction to inspect its emitted range.
-          </p>
+          <p class="artifact-note">Pick a step to see which bytes it turned into.</p>
           <pre id="hex-view"></pre>
-          <button id="download-map" disabled>Save source map</button>
+          <button id="download-map" disabled>Save the map from words to bytes</button>
         </div>
         <footer class="artifact-footer">
-          <span id="fold-count">No compilation</span><button id="folds-open">Inspect folds</button>
+          <span id="fold-count">Nothing yet</span
+          ><button id="folds-open">See what was worked out early</button>
         </footer>
       </section>
       <section class="machine-pane pane" aria-labelledby="machine-heading">
         <header class="pane-header">
-          <h2 id="machine-heading">Machine</h2>
+          <h2 id="machine-heading">What it’s holding</h2>
           <span id="machine-state">Idle</span>
         </header>
         <div class="machine-clock">
-          <span>Instruction</span><strong id="pc">—</strong><span id="steps">0 / 10,000 steps</span>
+          <span>Step</span><strong id="pc">—</strong><span id="steps">0 of 10,000</span>
         </div>
         <section class="machine-section">
-          <h3>Variables <span id="variable-count">0</span></h3>
+          <h3>Your names <span id="variable-count">0</span></h3>
           <div id="variables" class="variables"></div>
         </section>
         <section class="machine-section">
-          <h3>Registers <span id="register-count">0</span></h3>
+          <h3>Scratch space <span id="register-count">0</span></h3>
           <div id="registers" class="registers"></div>
-          <p class="small">Values changed by the last instruction.</p>
+          <p class="small">What the last step changed.</p>
         </section>
         <section class="machine-section output-section">
-          <h3>Output <span id="output-count">0</span></h3>
+          <h3>Printed <span id="output-count">0</span></h3>
           <ol id="output"></ol>
-          <p id="output-empty" class="small">No values printed.</p>
+          <p id="output-empty" class="small">Nothing yet.</p>
         </section>
       </section>
     </main>
     <section class="backend-proof" aria-labelledby="proof-heading">
       <div class="proof-label">
         <span id="proof-dot" class="proof-dot"></span>
-        <h2 id="proof-heading">Last full execution</h2>
+        <h2 id="proof-heading">Do both agree?</h2>
       </div>
-      <p id="proof-text">Run both backends to compare actual execution.</p>
-      <button id="download-report" disabled>Save execution report</button>
+      <p id="proof-text">Run it to compare the step-by-step version with the real machine code.</p>
+      <button id="download-report" disabled>Save the result</button>
     </section>
     <footer class="page-footer">
-      <span>Typed IR interpreter + native WebAssembly / runs locally</span
-      ><a href="/legacy">Original arithmetic VM</a
+      <span>Runs in your browser</span><a href="/legacy">The first version</a
       ><a href="https://github.com/Michaelhoang8/bytecode-atelier">Source code</a>
     </footer>
     <dialog id="examples-dialog">
@@ -147,55 +144,44 @@
     </dialog>
     <dialog id="language-dialog" class="reference-dialog">
       <header>
-        <h2>Language &amp; execution</h2>
-        <button data-close="language-dialog" aria-label="Close language reference">Close</button>
+        <h2>How to write it</h2>
+        <button data-close="language-dialog" aria-label="Close">Close</button>
       </header>
       <dl>
-        <dt>Types</dt>
+        <dt>Numbers and yes or no</dt>
         <dd><code>let count: i32 = 4;</code><br /><code>let ready: bool = true;</code></dd>
-        <dt>Control flow</dt>
+        <dt>Choosing and repeating</dt>
         <dd>
           <code>if (ready) { ... } else { ... }</code><br /><code
             >while (count &gt; 0) { ... }</code
           >
         </dd>
-        <dt>Operators</dt>
+        <dt>Signs</dt>
         <dd>
-          Signed integer + − * / %; comparisons; same-type equality; boolean ! &amp;&amp; || with
-          short-circuit evaluation.
+          + − * / % for whole numbers, comparisons like &lt; and ==, and ! &amp;&amp; || for yes or
+          no.
         </dd>
-        <dt>Integer rules</dt>
+        <dt>Whole numbers</dt>
         <dd>
-          Add, subtract and multiply wrap to signed 32-bit values. Division truncates toward zero.
-          Zero divisors and MIN_INT / −1 trap. No implicit bool/integer conversion.
+          They go from about −2.1 to 2.1 billion and wrap around past that. Dividing drops the
+          remainder. Dividing by zero stops the program. A number can’t be used as a yes or no.
         </dd>
-        <dt>Scopes</dt>
+        <dt>Names</dt>
+        <dd>A name only exists inside the { } it was made in. You can reuse a name further in.</dd>
+        <dt>Step limit</dt>
         <dd>
-          Declarations are local to their block. Inner declarations can shadow outer names. An
-          initializer must type-check before its new binding exists.
-        </dd>
-        <dt>Fuel</dt>
-        <dd>
-          One unit per executed IR instruction, before effects. Both backends stop at the same
-          boundary. Optimization changes instruction counts, so budgets apply to the selected
-          compiled version.
+          A program that never ends gets stopped at the limit. Both versions stop at exactly the
+          same step.
         </dd>
         <dt>Limits</dt>
-        <dd>
-          32,000 source characters, 4,000 tokens, 512 statements, 64 nested blocks/expressions,
-          8,192 IR instructions, 10,000 steps; Back retains 256 states.
-        </dd>
+        <dd>32,000 characters, 512 lines of code and 10,000 steps. Back goes up to 256 steps.</dd>
       </dl>
-      <p>
-        No functions, strings, external inputs, file access or imported user bytecode. The Wasm
-        backend emits real integer instructions using an explicit dispatch loop; it is a correctness
-        demonstrator, not an optimizing native compiler.
-      </p>
+      <p>There are no functions or text. It’s made to be easy to follow, not to be fast.</p>
     </dialog>
     <dialog id="folds-dialog" class="reference-dialog">
       <header>
-        <h2>Literal folds</h2>
-        <button data-close="folds-dialog" aria-label="Close literal folds">Close</button>
+        <h2>Worked out early</h2>
+        <button data-close="folds-dialog" aria-label="Close">Close</button>
       </header>
       <div id="fold-list"></div>
     </dialog>

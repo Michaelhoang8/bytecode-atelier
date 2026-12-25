@@ -1,6 +1,9 @@
 * text=auto eol=lf
-*.ttf -text
+*.woff2 -text
 *.wasm -text
 *.jpg -text
 *.png -text
 assets/fonts/*-OFL.txt -text -whitespace
+knit/page/*OFL.txt -text -whitespace
+assets/fonts/*OFL.txt -text -whitespace
+knit/index.html text eol=lf

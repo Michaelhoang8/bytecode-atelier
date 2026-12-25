@@ -1,7 +1,7 @@
 {
   "format": "atelier/compiler-evidence-v2",
-  "generated_at_utc": "2026-11-29T20:01:30.011Z",
-  "node": "v24.20.0",
+  "generated_at_utc": "2026-12-25T07:20:58.151Z",
+  "node": "v22.23.5",
   "runtime": "Actual WebAssembly.validate, WebAssembly.Module, WebAssembly.instantiate and exported run execution in Node",
   "fixtures": "Original controlled programs, not external workloads or production compiler benchmarks",
   "sources": {
@@ -9,7 +9,7 @@
     "language.js": "ab208e1c4dd074d8a4abacd1416681ce09f217619c43a3c500914a621cdf0d35",
     "machine.js": "f37019ec1fe0528d6dc70911eb707b9234040fb6df375ce911e3afb82430d933",
     "wasm.js": "fd1d002c6466ec795959939f158cfc76365e9cf2e7e348af401a84dfabef0ec9",
-    "examples.js": "2728f753c067997de524717236f5676e433a02b00f9189398abb1a647033429d",
+    "examples.js": "a531214fe8528ccbf2c56f4d43cd852cb03ff51b493d856a158998e5ed57a0eb",
     "execution-worker.js": "a34ebe356fcd7643d8b519cb2ce4c1fd36cdd779c74ed1b0a84664d98506bec5",
     "scripts/evidence.mjs": "a26ee0863008eed465ed6063e078460b7d4876585a3aff60ce1b0c7767d3259d"
   },

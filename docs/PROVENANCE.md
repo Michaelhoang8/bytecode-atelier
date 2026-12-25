@@ -4,8 +4,6 @@ The typed language, compiler, register interpreter, WebAssembly emitter, example
 
 The original `core.js` arithmetic compiler/stack VM is retained along with its tests and legacy interface. The repository's existing Git history is preserved; the rebuild does not backdate commits or claim a different development timeline.
 
-The graph is generated from actual IR block leaders and edges. All screenshots linked from the README are captured from the running local application; [the evidence record](evidence/screenshots.json) lists workflows, dimensions and hashes. They are not mockups. Execution reports identify their source and emitted-module hashes. No model-generated screenshot is used as runtime evidence.
-
-IBM Plex Mono and IBM Plex Sans are served from local files under the SIL Open Font License. Their exact download URLs, byte counts and SHA-256 hashes are in [font sources](../assets/fonts/sources.json), with original license notices alongside the files. The app does not call Google Fonts at runtime.
+Gluten and Karla are used under the SIL Open Font License, with the licence files beside them.
 
 No outside contact, commercial API or cloud resource is part of this project.

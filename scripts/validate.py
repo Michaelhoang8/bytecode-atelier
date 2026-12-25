@@ -70,7 +70,7 @@ def main() -> int:
         "scripts/*.mjs",
         "scripts/*.py",
         ".github/workflows/*.yml",
-        "assets/fonts/sources.json",
+        "knit/*.js",
     ):
         files.update(ROOT.glob(pattern))
     report = {

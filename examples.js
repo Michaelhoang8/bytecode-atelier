@@ -1,7 +1,7 @@
 export const EXAMPLES = [
   {
     id: 'sum',
-    name: 'Even-number sum',
+    name: 'Add the even numbers',
     file: 'even-sum.atelier',
     source: `// Sum the even integers below twelve.
 let limit: i32 = 12;
@@ -21,7 +21,7 @@ print total == 30;
   },
   {
     id: 'scope',
-    name: 'Block scope',
+    name: 'Names inside { }',
     file: 'scope.atelier',
     source: `let amount: i32 = 7;
 let available: bool = true;
@@ -39,7 +39,7 @@ print available && (amount > 0);
   },
   {
     id: 'wrap',
-    name: 'Integer boundaries',
+    name: 'Very big numbers',
     file: 'boundaries.atelier',
     source: `// Signed i32 arithmetic wraps, except division traps.
 let largest: i32 = 2147483647;
@@ -51,7 +51,7 @@ print -2147483648 % -1;
   },
   {
     id: 'short',
-    name: 'Short-circuit logic',
+    name: 'And, or',
     file: 'short-circuit.atelier',
     source: `// Neither hidden divide is executed.
 print false && (1 / 0 == 0);
@@ -63,7 +63,7 @@ print enabled && (3 < 4);
   },
   {
     id: 'fault',
-    name: 'Runtime fault',
+    name: 'Dividing by zero',
     file: 'fault.atelier',
     source: `let denominator: i32 = 0;
 print 41;
@@ -73,7 +73,7 @@ print 99;
   },
   {
     id: 'fuel',
-    name: 'Bounded execution',
+    name: 'A loop that never ends',
     file: 'fuel.atelier',
     source: `let counter: i32 = 0;
 while (true) {

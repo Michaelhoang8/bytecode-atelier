@@ -20,9 +20,9 @@ npm run format:check
 
 CI runs the same validation script and formatting check on Ubuntu 24.04 with Node 22/24 and Windows with Node 24. Python is 3.13 in CI. It uploads generated evidence artifacts and check logs. Prettier is pinned to 3.6.2. Runtime use does not require Node or installed dependencies.
 
-[Browser evidence](evidence/screenshots.json) is a separate local review of the actual running interface. CI does not claim browser visual coverage. The local interface uses Web Workers for execution and can cancel them; unit tests alone do not establish browser lifecycle behavior, so those workflows are explicitly reviewed and recorded.
+## The knitting page
 
-The actual browser run of the even-sum example executed 226 IR instructions in each backend and printed `30` and `true`. Back restored step 225 with only `30` printed; Step restored the final second output. The downloaded 934-byte Wasm module exactly matches the checked-in module and validates independently in Node. The [browser-downloaded execution report](evidence/browser-execution.json) retains source/module hashes and the two actual results. A separate fault example retained output `41` and stopped both backends after seven instructions at line 3, column 10. The capture manifest distinguishes these observed workflows from unexecuted browser lifecycle cases; it does not claim automated browser CI.
+`knit/knit.js` runs each pattern once per stitch in WebAssembly and keeps a list of every step. A test goes back over all 15,488 stitches of the eight patterns using ordinary JavaScript arithmetic and has to get the same yarn every time.
 
 ## Limits
 

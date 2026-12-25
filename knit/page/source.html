@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knit with code</title>
+<style>
+@font-face{font-family:Show;src:url(data:font/woff2;base64,@@SHOW@@) format("woff2");font-weight:100 900}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:200 800}
+:root{--ink:#3a1231;--wall:#f3dcec;--deep:#7a2563;--sun:#f5b21a;--white:#fff;--soft:#6d4562}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--ink);font:450 1.15rem/1.5 Text,sans-serif}
+h1,h2{font-family:Show,sans-serif;font-weight:800;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(3rem,9vw,7.6rem);color:var(--deep)}
+h2{font-size:clamp(1.7rem,3vw,2.5rem)}
+p{margin:0;max-width:62ch}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--deep);outline-offset:3px}
+.in{max-width:1340px;margin:auto;padding:0 clamp(16px,4vw,56px)}
+header .in{padding-top:clamp(26px,4vw,50px);padding-bottom:18px;display:grid;gap:12px}
+header p{font-size:1.32rem}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:34px 48px;align-items:start;padding-top:14px}
+.left{display:grid;gap:18px}
+.picks{display:flex;flex-wrap:wrap;gap:9px}
+.picks button{border:3px solid var(--ink);background:#fff;border-radius:30px;padding:6px 17px;font-weight:650}
+.picks button[aria-pressed=true]{background:var(--deep);color:#fff}
+.editor{position:relative;background:#fff;border:4px solid var(--ink);border-radius:20px;overflow:hidden}
+.editor pre,.editor textarea{margin:0;padding:18px 20px;font:550 1.06rem/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:break-word;tab-size:2;width:100%;border:0}
+.editor pre{position:absolute;inset:0;color:transparent;pointer-events:none;overflow:hidden}
+.editor textarea{position:relative;display:block;background:none;color:var(--ink);resize:none;outline:none;min-height:150px;overflow:hidden}
+.editor:focus-within{outline:4px solid var(--deep);outline-offset:3px}
+.editor mark{color:transparent;background:#ffe08a;border-radius:5px;box-shadow:0 0 0 2px #ffe08a}
+.editor mark.bad{background:#ffb3c4;box-shadow:0 0 0 2px #ffb3c4}
+#says{min-height:3.1em;font-weight:600}
+#says.bad{color:#b0103c}
+.yarns{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.yarns span{display:flex;gap:7px;align-items:center;font-weight:700}
+.yarns i{width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);background:repeating-radial-gradient(circle at 30% 30%,transparent 0 3px,rgb(58 18 49/28%) 3px 4px)}
+.cloth{position:relative}
+canvas{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
+#stitch{background:#fff;border:4px solid var(--ink);border-radius:20px;padding:18px 22px;margin-top:8px;display:grid;gap:6px;min-height:190px}
+#stitch b{font-weight:800}
+#stitch ol{margin:0;padding-left:26px;columns:2;column-gap:30px}
+#stitch li{break-inside:avoid}
+.shop{background:var(--deep);color:#fff;margin-top:52px;padding:50px 0 56px}
+.shop h2{color:var(--sun)}
+.shop .in>p{margin:12px 0 26px}
+.three{display:grid;grid-template-columns:1fr 1.1fr 1.3fr;gap:26px}
+.three h3{margin:0 0 10px;font:700 1.15rem/1.3 Text,sans-serif}
+.box{background:#fff;color:var(--ink);border-radius:18px;padding:14px;height:440px;overflow:auto}
+#words{white-space:pre-wrap;font:550 1.02rem/1.7 ui-monospace,Consolas,monospace}
+#words span{border-radius:5px;padding:1px 0}
+#steps{margin:0;padding:0;list-style:none}
+#steps button{width:100%;border:0;background:none;text-align:left;padding:5px 9px;border-radius:9px;display:grid;grid-template-columns:2.6em 1fr;font-weight:600}
+#steps button span{color:var(--soft);font-variant-numeric:tabular-nums}
+#steps button:hover{background:var(--wall)}
+#steps .now,#words .now,#bytes .now{background:var(--sun)!important}
+#bytes{font:500 1rem/1.62 ui-monospace,Consolas,monospace;word-spacing:.18em;overflow-wrap:anywhere;color:var(--soft)}
+#bytes .now{color:var(--ink);border-radius:4px;box-shadow:0 0 0 2px var(--sun)}
+.end{padding-top:46px;padding-bottom:60px;display:grid;grid-template-columns:1fr 1fr;gap:26px 60px;align-items:start}
+.end>div{display:grid;gap:14px}
+code{font:600 1rem ui-monospace,Consolas,monospace;background:#fff;border-radius:6px;padding:1px 6px}
+summary{cursor:pointer;font-weight:700}
+details ul,.end ul{padding-left:22px;margin:8px 0 0;display:grid;gap:8px}
+a{color:var(--deep)}
+@media(max-width:980px){.bench,.three,.end{grid-template-columns:minmax(0,1fr)}.box{height:300px}#stitch ol{columns:1}}
+</style>
+<header><div class="in"><h1>Knit with code</h1>
+<p>Write a pattern and it gets turned into real machine code, then run once for every stitch. Point at any stitch to see why it’s that colour.</p></div></header>
+<main class="in bench">
+<div class="left"><div class="picks" id="picks"></div>
+<div class="editor"><pre id="back" aria-hidden="true"></pre><textarea id="pattern" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your pattern"></textarea></div>
+<p id="says" role="status"></p>
+<div class="yarns" id="yarns"></div>
+<p>Set <code>yarn</code> to a colour from 0 to 5. You can use <code>row</code> and <code>stitch</code>, which both count from 0 at the bottom left.</p></div>
+<div class="cloth"><canvas id="cloth" role="img" tabindex="0"></canvas><div id="stitch" aria-live="polite"></div></div>
+</main>
+<section class="shop"><div class="in"><h2>From your words to the machine</h2><p id="made"></p>
+<div class="three"><div><h3>What you wrote</h3><div class="box" id="words" tabindex="0"></div></div>
+<div><h3>Broken into small steps</h3><ol class="box" id="steps"></ol></div>
+<div><h3>The bytes the computer runs</h3><div class="box" id="bytes" tabindex="0"></div></div></div></div></section>
+<section class="in end"><div><h2>What you can write</h2><ul>
+<li><code>let gap: i32 = 4;</code> makes a number you can reuse. <code>let on: bool = true;</code> makes a yes or no.</li>
+<li><code>+ - * /</code> work as usual, on whole numbers only. <code>%</code> is what’s left over after dividing, so <code>row % 4</code> counts 0, 1, 2, 3 and starts again.</li>
+<li><code>if (row &lt; 10) { … } else { … }</code> picks between two things.</li>
+<li><code>while (gap &gt; 0) { … }</code> repeats something.</li>
+<li><code>&amp;&amp;</code> means and, <code>||</code> means or, <code>!</code> means not.</li></ul></div>
+<div><details open><summary>Good to know</summary><ul>
+<li>The compiler was written from scratch for this project. It reads your words, checks them, breaks them into steps and writes WebAssembly, the machine code browsers can run.</li>
+<li>If a pattern takes more than 1.5 million steps, it stops.</li>
+<li>It’s built to be easy to follow, not to be fast.</li></ul></details>
+<p>The same language has a <a href="https://github.com/Michaelhoang8/bytecode-atelier">step-by-step debugger</a> where you can run a program forwards and backwards.</p></div></section>
+<script>
+@@CODE@@
+</script>
+</html>

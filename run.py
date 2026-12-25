@@ -24,8 +24,8 @@ for name in (
     "execution-worker.js",
 ):
     ASSETS["/" + name] = (name, "text/javascript")
-for name in ("editor.ttf", "editor-medium.ttf", "interface.ttf"):
-    ASSETS["/assets/fonts/" + name] = ("assets/fonts/" + name, "font/ttf")
+for name in ("Gluten.woff2", "Karla.woff2"):
+    ASSETS["/assets/fonts/" + name] = ("assets/fonts/" + name, "font/woff2")
 
 
 class Handler(BaseHTTPRequestHandler):

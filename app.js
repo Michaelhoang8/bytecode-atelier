@@ -45,9 +45,10 @@ function controls() {
 function clearProof() {
   proof = null;
   $('proof-dot').className = 'proof-dot';
-  $('proof-text').textContent = 'Run both backends to compare actual execution.';
+  $('proof-text').textContent =
+    'Run it to compare the step-by-step version with the real machine code.';
 }
-function invalidate(message = 'Source changed. Compile to update executable artifacts.') {
+function invalidate(message = 'You changed something. Compile it again.') {
   revision++;
   importRevision++;
   worker?.terminate();
@@ -59,13 +60,11 @@ function invalidate(message = 'Source changed. Compile to update executable arti
   visibleInstructions = 120;
   clearProof();
   $('diagnostic').hidden = true;
-  $('source-state').textContent = 'Edited / not compiled';
-  $('ir-count').textContent = 'No current IR';
-  $('fold-count').textContent = 'No compilation';
-  $('binary-size').textContent = 'No current module';
-  $('ir-list').replaceChildren(
-    node('p', 'empty-artifact', 'Compile the current source to inspect its instructions.'),
-  );
+  $('source-state').textContent = 'Changed';
+  $('ir-count').textContent = 'No steps yet';
+  $('fold-count').textContent = 'Nothing yet';
+  $('binary-size').textContent = 'Nothing yet';
+  $('ir-list').replaceChildren(node('p', 'empty-artifact', 'Compile it to see the steps.'));
   $('graph').replaceChildren();
   $('hex-view').textContent = '';
   $('more-ir').hidden = true;
@@ -108,8 +107,7 @@ document.addEventListener('keydown', (event) => {
     if (compile()) runBoth();
   }
 });
-$('optimize').onchange = () =>
-  invalidate('Optimization setting changed. Compile to rebuild both backends.');
+$('optimize').onchange = () => invalidate('Compile it again to use that setting.');
 $('fuel').onchange = () => {
   importRevision++;
   revision++;
@@ -119,14 +117,14 @@ $('fuel').onchange = () => {
   if (program) machine = new TypedMachine(program, { fuel: Number($('fuel').value) });
   renderState();
   controls();
-  status('Execution budget changed. Debugger reset.');
+  status('Step limit changed. Back to the start.');
 };
 
 function showDiagnostic(error) {
   const panel = $('diagnostic');
   panel.hidden = false;
   panel.replaceChildren(
-    node('strong', '', error.kind === 'fuel' ? 'Execution limit' : 'Diagnostic'),
+    node('strong', '', error.kind === 'fuel' ? 'Step limit' : 'There’s a problem'),
     node('p', '', error.message),
   );
   if (Number.isInteger(error.offset))
@@ -155,11 +153,11 @@ function compile() {
     selected = 0;
     visibleInstructions = 120;
     $('diagnostic').hidden = true;
-    $('source-state').textContent = 'Compiled / typed-v2';
-    $('ir-count').textContent = `${program.code.length} instructions`;
+    $('source-state').textContent = 'Compiled';
+    $('ir-count').textContent = `${program.code.length} steps`;
     $('fold-count').textContent =
-      `${program.changes.length} folds / ${program.originalCode.length - program.code.length} instructions removed`;
-    $('binary-size').textContent = `${binary.bytes.length.toLocaleString()} bytes / valid Wasm`;
+      `${program.changes.length} sums worked out early, ${program.originalCode.length - program.code.length} steps saved`;
+    $('binary-size').textContent = `${binary.bytes.length.toLocaleString()} bytes`;
     renderIR();
     renderGraph();
     renderHex();
@@ -171,7 +169,7 @@ function compile() {
     );
     return true;
   } catch (error) {
-    invalidate('Compilation failed.');
+    invalidate('That didn’t compile.');
     showDiagnostic(error);
     return false;
   }
@@ -190,7 +188,7 @@ function renderIR() {
   const list = $('ir-list');
   list.replaceChildren();
   if (!program.code.length) {
-    list.append(node('p', 'empty-artifact', 'Empty program. Both backends halt without effects.'));
+    list.append(node('p', 'empty-artifact', 'There’s nothing to run.'));
     return;
   }
   program.code.slice(0, visibleInstructions).forEach((i, index) => {
@@ -252,13 +250,13 @@ function renderState() {
     : snapshot?.error
       ? 'Stopped'
       : snapshot?.halted
-        ? 'Halted'
+        ? 'Finished'
         : snapshot
           ? 'Ready'
-          : 'Idle';
+          : 'Waiting';
   $('pc').textContent = snapshot ? String(snapshot.pc).padStart(3, '0') : '—';
   $('steps').textContent =
-    `${(snapshot?.steps || 0).toLocaleString()} / ${Number($('fuel').value).toLocaleString()} steps`;
+    `${(snapshot?.steps || 0).toLocaleString()} of ${Number($('fuel').value).toLocaleString()}`;
   $('variable-count').textContent = program?.locals.length || 0;
   const variables = $('variables');
   variables.replaceChildren();
@@ -274,7 +272,7 @@ function renderState() {
     row.append(label, node('strong', '', value));
     variables.append(row);
   }
-  if (!program?.locals.length) variables.append(node('p', 'small', 'No declared variables.'));
+  if (!program?.locals.length) variables.append(node('p', 'small', 'None yet.'));
   $('register-count').textContent = program?.registers.length || 0;
   const registers = $('registers');
   registers.replaceChildren();
@@ -289,7 +287,7 @@ function renderState() {
     row.append(node('span', '', 'r' + item.index), node('strong', '', item.value));
     registers.append(row);
   }
-  if (!changed.length) registers.append(node('p', 'small', 'No changed values.'));
+  if (!changed.length) registers.append(node('p', 'small', 'Nothing changed.'));
   $('output-count').textContent = snapshot?.output.length || 0;
   $('output').replaceChildren(
     ...(snapshot?.output.slice(-200) || []).map((item) => node('li', '', String(item.value))),
@@ -299,7 +297,7 @@ function renderState() {
     $('output-empty').textContent =
       `Showing the last 200 of ${snapshot.output.length} values. Report retains all output.`;
     $('output-empty').hidden = false;
-  } else $('output-empty').textContent = 'No values printed.';
+  } else $('output-empty').textContent = 'Nothing yet.';
   updateIRSelection();
   if (snapshot?.error) showDiagnostic(snapshot.error);
   else $('diagnostic').hidden = true;
@@ -315,7 +313,7 @@ function step() {
   if (!machine.error)
     status(
       machine.halted
-        ? 'Interpreter halted. Run both backends to verify this program.'
+        ? 'Finished. Run it to check it against the machine code.'
         : `Next instruction ${machine.pc}. Back restores the previous state.`,
     );
 }
@@ -327,7 +325,7 @@ $('back').onclick = () => {
   if (machine) selectInstruction(machine.pc);
   renderState();
   controls();
-  status('Restored previous interpreter state, including fuel and output.');
+  status('Went back one step.');
 };
 $('reset').onclick = () => {
   importRevision++;
@@ -335,7 +333,7 @@ $('reset').onclick = () => {
   if (machine) selectInstruction(0);
   renderState();
   controls();
-  status('Interpreter reset. Compiled artifacts are unchanged.');
+  status('Back to the start.');
 };
 function runBoth() {
   importRevision++;
@@ -359,16 +357,14 @@ function runBoth() {
     machine.history = data.history || [];
     $('proof-dot').className = 'proof-dot ' + (proof.equal ? 'passed' : 'failed');
     $('proof-text').textContent = proof.equal
-      ? `${proof.vm.steps.toLocaleString()} executed instructions. Outputs, variables, fuel and ${proof.vm.error ? 'the source-mapped fault' : 'completion'} agree. ${proof.binary_bytes.toLocaleString()} bytes executed as native Wasm.`
-      : 'Backend mismatch. Save the execution report to inspect the differing results.';
+      ? `Yes. Both took ${proof.vm.steps.toLocaleString()} steps, printed the same things and ${proof.vm.error ? 'stopped at the same place' : 'finished'}. The machine code is ${proof.binary_bytes.toLocaleString()} bytes.`
+      : 'They don’t match. Save the result to see how.';
     selectInstruction(Math.min(machine.pc, program.code.length - 1));
     renderState();
     controls();
     if (!machine.error)
       status(
-        proof.equal
-          ? 'Both backends completed with identical observable results.'
-          : 'Backend mismatch detected.',
+        proof.equal ? 'Done. Both versions agree.' : 'The two versions don’t match.',
         !proof.equal,
       );
   };
@@ -376,7 +372,7 @@ function runBoth() {
     if (ticket !== revision) return;
     worker?.terminate();
     worker = null;
-    showDiagnostic({ message: 'Execution worker failed: ' + event.message });
+    showDiagnostic({ message: 'It stopped working: ' + event.message });
     controls();
   };
   worker.postMessage({
@@ -386,7 +382,7 @@ function runBoth() {
   });
   renderState();
   controls();
-  status('Executing the interpreter and actual WebAssembly module…');
+  status('Running both versions…');
 }
 $('run').onclick = runBoth;
 $('cancel').onclick = () => {
@@ -398,7 +394,7 @@ $('cancel').onclick = () => {
   machine?.reset();
   renderState();
   controls();
-  status('Execution cancelled. No partial backend comparison is retained.');
+  status('Stopped.');
 };
 
 function renderHex() {
@@ -420,7 +416,7 @@ function renderGraph() {
   const target = $('graph');
   target.replaceChildren();
   if (!program.code.length) {
-    target.append(node('p', 'empty-artifact', 'Empty control-flow graph.'));
+    target.append(node('p', 'empty-artifact', 'There’s nothing to map.'));
     return;
   }
   const leaders = new Set([0]);
@@ -565,18 +561,18 @@ $('import-source').onchange = async (event) => {
   if (!file) return;
   const ticket = ++importRevision;
   try {
-    if (file.size > 128000) throw Error('Source files are limited to 128 KB.');
+    if (file.size > 128000) throw Error('That file is too big. The most is 128 KB.');
     const raw = await file.arrayBuffer();
-    if (raw.byteLength > 128000) throw Error('Source file exceeds the byte limit.');
+    if (raw.byteLength > 128000) throw Error('That file is too big.');
     const value = new TextDecoder('utf-8', { fatal: true }).decode(raw);
-    if (value.length > LIMITS.source) throw Error('Source exceeds 32,000 characters.');
+    if (value.length > LIMITS.source) throw Error('That’s over 32,000 characters.');
     if (ticket !== importRevision) return;
     editor.value = value;
     $('file-name').textContent = file.name;
-    invalidate('Source opened. Compile when ready; imports never execute automatically.');
+    invalidate('Opened. Compile it when you’re ready.');
     lineNumbers();
   } catch (error) {
-    if (ticket === importRevision) status('Import failed: ' + error.message, true);
+    if (ticket === importRevision) status('Couldn’t open it: ' + error.message, true);
   }
 };
 for (const name of ['examples', 'language'])
@@ -598,7 +594,7 @@ $('folds-open').onclick = () => {
     list.append(row);
   }
   if (!program?.changes.length)
-    list.append(node('p', 'small', 'No literal operations were folded in this compilation.'));
+    list.append(node('p', 'small', 'There was nothing to work out early.'));
   $('folds-dialog').showModal();
 };
 for (const example of EXAMPLES) {
@@ -607,7 +603,7 @@ for (const example of EXAMPLES) {
     () => {
       editor.value = example.source;
       $('file-name').textContent = example.file;
-      invalidate('Example opened. Compile to inspect it.');
+      invalidate('Opened. Compile it to see the steps.');
       lineNumbers();
       $('examples-dialog').close();
     },
